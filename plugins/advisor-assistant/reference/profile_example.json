@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "agency": {"name": "Saltmarsh & Vine Travel", "short_name": "Saltmarsh & Vine", "tagline": "Slow journeys, well planned",
+    "website": "https://saltmarshandvine.example.com", "home_timezone": "America/Chicago", "affiliation": "Fictional Host Agency member",
+    "memberships": ["Signature Travel Network"], "instagram": "@saltmarshandvine", "review_request": "a Google review: https://example.com/review",
+    "after_hours_line": "+1 555 0100", "focus": "food and wine journeys, small-ship cruises, multigenerational trips"},
+  "team": [
+    {"id": "nora", "name": "Nora Quill", "email": "nora@example.com", "role": "owner", "title": "Founder", "phone": "+1 555 0101"},
+    {"id": "theo", "name": "Theo Marsh", "email": "theo@example.com", "role": "advisor", "title": "Travel Designer", "phone": "+1 555 0102", "signoff": "Cheers,"},
+    {"id": "ines", "name": "Ines Duarte", "email": "ines@example.com", "role": "advisor", "title": "Cruise Specialist", "phone": "+1 555 0103"},
+    {"id": "remy", "name": "Remy Lund", "email": "remy@example.com", "role": "support", "title": "Trip Coordinator", "phone": "+1 555 0104"}],
+  "voice": {"summary": "Relaxed, plain-spoken and a little witty. Short sentences. Food and wine details over superlatives.",
+    "greeting": "Hello [client first names],", "signoff": "All the best,", "closing_line": "Go slowly, eat well.",
+    "use": ["table", "cellar", "unhurried"], "avoid": ["luxury", "bucket list", "curated"]},
+  "brand": {"logo": "", "colors": {"primary": "#B4532A", "ink": "#2A1F1A", "background": "#FFFDF9"}, "fonts": {"heading": "Fraunces", "body": "Work Sans"}, "corners": "soft"},
+  "tools": {"email": {"id": "outlook"}, "calendar": {"id": "outlook-calendar"}, "chat": {"id": "teams"}, "tracker": {"id": "excel"},
+    "itinerary": {"id": "travefy"}, "crm": {"id": "travefy"}, "notes": {"id": "otter"}, "files": {"id": "onedrive"},
+    "website": {"id": "squarespace"}, "social": {"id": "buffer"}, "page_host": {"id": "netlify"}},
+  "process": {
+    "phases": {"inquiry": "New lead", "consult": "First call", "curate": "Designing", "confirm": "Booked", "connect": "Almost there",
+      "commence": "On the road", "capture": "Back home", "closed": "Archived", "lost": "Not this time"},
+    "planning_fee": true, "insurance": {"handled_by": "agency", "provider": "Allianz", "window_days": 14, "urgent_day": 9},
+    "programs": ["Signature Hotels", "Hyatt Privé"], "client_itinerary": "page",
+    "intake": "nora", "inquiry_addresses": ["hello@example.com"],
+    "support_jobs": ["CONCIERGE_INTRO", "VIP_NOTE", "HOTEL_RECONFIRM", "TRANSFER_RECONFIRM", "UNCONFIRMED_BOOKING", "ITINERARY_QA"]},
+  "rules": {"VIP_NOTE": {"days": 21}, "REBOOK_NUDGE": {"on": false}},
+  "content": {"on": true, "audience": "couples and families in the Midwest who plan trips around food", "themes": ["Table of the month", "Harvest calendar", "Small ships"], "banned_words": ["hidden gem", "luxury"]},
+  "schedule": {"daily": "weekdays 07:30", "inbox": "weekdays 09:00, 13:00, 16:30"}
+}

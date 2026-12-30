@@ -1,0 +1,342 @@
+[
+ {
+  "code": "EU EES",
+  "name": "EU Entry/Exit System",
+  "status": "live",
+  "verified": "2026-12-02",
+  "url": "https://travel-europe.europa.eu/ees",
+  "countries": [
+   "Austria",
+   "Belgium",
+   "Bulgaria",
+   "Croatia",
+   "Czechia",
+   "Denmark",
+   "Estonia",
+   "Finland",
+   "France",
+   "Germany",
+   "Greece",
+   "Hungary",
+   "Iceland",
+   "Italy",
+   "Latvia",
+   "Liechtenstein",
+   "Lithuania",
+   "Luxembourg",
+   "Malta",
+   "Netherlands",
+   "Norway",
+   "Poland",
+   "Portugal",
+   "Romania",
+   "Slovakia",
+   "Slovenia",
+   "Spain",
+   "Sweden",
+   "Switzerland",
+   "Monaco",
+   "San Marino",
+   "Vatican City"
+  ],
+  "applies_to": [
+   "US"
+  ],
+  "cost": "Free",
+  "apply_before": "Nothing to apply for; registered at the first border",
+  "advisor_note": "Allow extra time at the first Schengen arrival (kiosk + officer). Ireland and Cyprus don't use EES.",
+  "block": "Entry/Exit System (EES) for Europe\nSince April 2026, countries in Europe's Schengen Area use a new Entry/Exit System (EES) to register non-EU travelers on short stays. On your first arrival, your passport is scanned and your photo and fingerprints are taken, usually at a self-service kiosk before you see a border officer. There's nothing to apply for in advance and no fee, but please allow a little extra time at your first arrival. More information: https://travel-europe.europa.eu/ees"
+ },
+ {
+  "code": "ETIAS",
+  "name": "European Travel Information and Authorisation System",
+  "status": "planned",
+  "verified": "2026-12-02",
+  "url": "https://travel-europe.europa.eu/etias_en",
+  "countries": [
+   "Austria",
+   "Belgium",
+   "Bulgaria",
+   "Croatia",
+   "Czechia",
+   "Denmark",
+   "Estonia",
+   "Finland",
+   "France",
+   "Germany",
+   "Greece",
+   "Hungary",
+   "Iceland",
+   "Italy",
+   "Latvia",
+   "Liechtenstein",
+   "Lithuania",
+   "Luxembourg",
+   "Malta",
+   "Netherlands",
+   "Norway",
+   "Poland",
+   "Portugal",
+   "Romania",
+   "Slovakia",
+   "Slovenia",
+   "Spain",
+   "Sweden",
+   "Switzerland",
+   "Monaco",
+   "San Marino",
+   "Vatican City"
+  ],
+  "applies_to": [
+   "US"
+  ],
+  "cost": "€20 announced",
+  "apply_before": "Not in operation; no start date",
+  "advisor_note": "Not required yet. Don't mention it to clients unless it has launched. The EU says it will announce the date months ahead. Re-check the official page each run.",
+  "block": ""
+ },
+ {
+  "code": "UK ETA",
+  "name": "UK Electronic Travel Authorisation",
+  "status": "live",
+  "verified": "2026-12-02",
+  "url": "https://www.gov.uk/eta",
+  "countries": [
+   "United Kingdom"
+  ],
+  "applies_to": [
+   "US"
+  ],
+  "cost": "£20",
+  "apply_before": "A few days before travel; required for transit through UK airports that involves passing through border control",
+  "advisor_note": "Required for every traveler, including children. Not needed on a British or Irish passport. A new passport needs a new ETA.",
+  "block": "United Kingdom Electronic Travel Authorisation (ETA)\nAll travelers visiting the United Kingdom (England, Scotland, Wales and Northern Ireland), including children, need a UK Electronic Travel Authorisation (ETA) before they fly, unless they travel on a British or Irish passport. The ETA costs £20, is linked to your passport, and covers multiple visits over two years or until your passport expires. Please apply only through the official UK ETA app or https://www.gov.uk/eta, well ahead of your trip. If you renew your passport, you'll need a new ETA."
+ },
+ {
+  "code": "NZeTA",
+  "name": "New Zealand Electronic Travel Authority",
+  "status": "live",
+  "verified": "2026-12-02",
+  "url": "https://nzeta.immigration.govt.nz/",
+  "countries": [
+   "New Zealand"
+  ],
+  "applies_to": [
+   "US"
+  ],
+  "cost": "NZD 17 (app) or 23 (web) + NZD 100 visitor levy (IVL)",
+  "apply_before": "At least 72 hours",
+  "advisor_note": "Also required for transit through Auckland. The IVL is non-refundable.",
+  "block": "New Zealand Electronic Travel Authority (NZeTA)\nU.S. citizens visiting or transiting through New Zealand need an NZeTA before the trip. When you apply, you'll also pay New Zealand's International Visitor Conservation and Tourism Levy (NZD 100), together about NZD 117 on the official NZeTA app. Please apply at least 72 hours before departure, using only the official app or https://nzeta.immigration.govt.nz/"
+ },
+ {
+  "code": "AU ETA",
+  "name": "Australia Electronic Travel Authority",
+  "status": "live",
+  "verified": "2026-12-02",
+  "url": "https://immi.homeaffairs.gov.au/visas",
+  "countries": [
+   "Australia"
+  ],
+  "applies_to": [
+   "US"
+  ],
+  "cost": "AUD 20 service fee (app)",
+  "apply_before": "At least 72 hours",
+  "advisor_note": "Apply only in the official AustralianETA app. Anything over AUD 20 is a third-party markup.",
+  "block": "Australia Electronic Travel Authority (ETA)\nU.S. citizens visiting Australia for tourism can apply for an Australian Electronic Travel Authority (ETA), which allows stays of up to three months at a time without a traditional visa. Apply in the official AustralianETA app (AUD 20 service fee) at least 72 hours before departure. More information: https://immi.homeaffairs.gov.au/visas"
+ },
+ {
+  "code": "Canada (check)",
+  "name": "Canada entry and admissibility",
+  "status": "live",
+  "verified": "2026-12-02",
+  "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html",
+  "countries": [
+   "Canada"
+  ],
+  "applies_to": [
+   "US"
+  ],
+  "cost": "None for U.S. citizens",
+  "apply_before": "Review before travel",
+  "advisor_note": "U.S. citizens don't need an eTA. Admissibility issues (e.g. past convictions) are the client's to check.",
+  "block": "Canada Entry & Admissibility\nCanada has specific entry and admissibility requirements for visitors. To avoid any surprises, we recommend reviewing the current guidelines directly with the Government of Canada before departure: https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html"
+ },
+ {
+  "code": "SA minors docs",
+  "name": "South Africa: documents for travelers under 18",
+  "status": "live",
+  "verified": "2026-12-02",
+  "url": "https://www.dha.gov.za",
+  "countries": [
+   "South Africa"
+  ],
+  "applies_to": [
+   "US"
+  ],
+  "minors_only": true,
+  "cost": "None",
+  "apply_before": "Order birth certificates early",
+  "advisor_note": "Airlines enforce this at check-in. Sources conflict on visa-exempt minors, so always advise carrying the documents.",
+  "block": "Traveling to South Africa with Children\nFor U.S. citizens under 18 traveling to South Africa, a valid passport is required, and airlines and immigration officers may also ask for documents confirming parentage or consent. To avoid delays, we recommend carrying:\n● A valid passport\n● An unabridged birth certificate or equivalent proof of parentage\n● A consent letter from the non-traveling parent(s), if applicable\nWe also recommend confirming with your airline and the nearest South African embassy or consulate, as enforcement can vary."
+ },
+ {
+  "code": "Vietnam e-visa",
+  "name": "Vietnam visa",
+  "status": "live",
+  "verified": "2026-12-02",
+  "url": "https://evisa.gov.vn/",
+  "countries": [
+   "Vietnam"
+  ],
+  "applies_to": [
+   "US"
+  ],
+  "cost": "See official portal",
+  "apply_before": "Several weeks",
+  "advisor_note": "Passport must be valid 6 months beyond entry with a blank page.",
+  "block": "Vietnam Visa\nU.S. citizens need a visa or an approved e-visa before arriving in Vietnam, along with a passport valid for at least six months beyond the date of entry and at least one blank page. You can apply for the e-visa at https://evisa.gov.vn/. Please apply well in advance and check every detail on the approved visa before you travel. We recommend carrying a printed copy of your e-visa, your flight itinerary and your hotel confirmations. Families traveling with minors should also carry notarized consent documentation where applicable."
+ },
+ {
+  "code": "Kenya eTA",
+  "name": "Kenya Electronic Travel Authorisation",
+  "status": "live",
+  "verified": "2026-12-02",
+  "url": "https://www.etakenya.go.ke/",
+  "countries": [
+   "Kenya"
+  ],
+  "applies_to": [
+   "US"
+  ],
+  "cost": "About US$30–35 (verify)",
+  "apply_before": "At least 2 weeks (official processing about 3 working days)",
+  "advisor_note": "Fee reported differently across sources; confirm on etakenya.go.ke before quoting a number.",
+  "verify_before_sending": true,
+  "block": "Kenya Electronic Travel Authorisation (eTA)\nU.S. citizens need an approved Kenya eTA before flying to Kenya. Please apply only through the official site, https://www.etakenya.go.ke/, at least two weeks before departure. Processing usually takes about three working days, and you'll want a printed copy with you."
+ },
+ {
+  "code": "Tanzania visa",
+  "name": "Tanzania visa",
+  "status": "live",
+  "verified": "2026-12-02",
+  "url": "https://visa.immigration.go.tz/",
+  "countries": [
+   "Tanzania"
+  ],
+  "applies_to": [
+   "US"
+  ],
+  "cost": "US$100 multiple-entry (U.S. citizens; verify)",
+  "apply_before": "At least 3–4 weeks",
+  "advisor_note": "U.S. passports get the one-year multiple-entry visa. Fee from secondary sources; confirm on the official portal.",
+  "verify_before_sending": true,
+  "block": "Tanzania Visa\nU.S. citizens need a visa for Tanzania (including Zanzibar). We recommend applying online through the official e-visa portal, https://visa.immigration.go.tz/, three to four weeks before departure rather than relying on a visa on arrival. U.S. citizens receive a one-year multiple-entry visa."
+ },
+ {
+  "code": "Brazil e-visa",
+  "name": "Brazil e-visa",
+  "status": "live",
+  "verified": "2026-12-02",
+  "url": "https://brazil.vfsevisa.com/",
+  "countries": [
+   "Brazil"
+  ],
+  "applies_to": [
+   "US"
+  ],
+  "cost": "About US$81 (verify)",
+  "apply_before": "At least 4 weeks",
+  "advisor_note": "Required for U.S. citizens since April 10, 2025.",
+  "verify_before_sending": true,
+  "block": "Brazil e-Visa\nU.S. citizens need a visa to visit Brazil, which can be obtained as an electronic visa (e-visa) through the official portal, https://brazil.vfsevisa.com/. Please apply at least four weeks before departure and carry a printed copy."
+ },
+ {
+  "code": "ETA-IL",
+  "name": "Israel Electronic Travel Authorization",
+  "status": "live",
+  "verified": "2026-12-02",
+  "url": "https://israel-entry.piba.gov.il/",
+  "countries": [
+   "Israel"
+  ],
+  "applies_to": [
+   "US"
+  ],
+  "cost": "ILS 25",
+  "apply_before": "At least 72 hours",
+  "advisor_note": "Check the current U.S. State Department travel advisory before drafting.",
+  "block": "Israel Electronic Travel Authorization (ETA-IL)\nU.S. citizens need an approved ETA-IL before departing for Israel. Please apply at least 72 hours before travel, only through the official government site, https://israel-entry.piba.gov.il/ (the address ends in gov.il). Approval is generally valid for up to two years or until your passport expires."
+ },
+ {
+  "code": "Egypt visa",
+  "name": "Egypt visa",
+  "status": "live",
+  "verified": "2026-12-02",
+  "url": "https://visa2egypt.gov.eg/",
+  "countries": [
+   "Egypt"
+  ],
+  "applies_to": [
+   "US"
+  ],
+  "cost": "US$25–30 single entry (verify)",
+  "apply_before": "At least 2 weeks",
+  "advisor_note": "Fees changed in 2026 and sources conflict; confirm on visa2egypt.gov.eg. Often handled by the DMC on arrival.",
+  "verify_before_sending": true,
+  "block": "Egypt Visa\nU.S. citizens need a visa to enter Egypt. You can apply online in advance through the official portal, https://visa2egypt.gov.eg/, which we recommend doing at least two weeks before departure. If your arrival is being handled by our partners in Egypt, we'll confirm whether they'll assist with a visa on arrival instead."
+ },
+ {
+  "code": "Thailand TDAC",
+  "name": "Thailand Digital Arrival Card",
+  "status": "live",
+  "verified": "2026-12-02",
+  "url": "https://tdac.immigration.go.th/",
+  "countries": [
+   "Thailand"
+  ],
+  "applies_to": [
+   "US"
+  ],
+  "cost": "Free",
+  "apply_before": "Within 3 days before arrival",
+  "advisor_note": "Free; look-alike sites charge fees.",
+  "block": "Thailand Digital Arrival Card (TDAC)\nAll visitors to Thailand complete a free Thailand Digital Arrival Card online, ideally within the three days before arrival, at https://tdac.immigration.go.th/. You'll receive a QR code by email; please save it to your phone or print it for immigration. Please use only the official site, as look-alike sites charge fees."
+ },
+ {
+  "code": "Bali levy",
+  "name": "Bali tourist levy (and Indonesia visa on arrival)",
+  "status": "live",
+  "verified": "2026-12-02",
+  "url": "https://lovebali.baliprov.go.id/",
+  "countries": [
+   "Indonesia"
+  ],
+  "applies_to": [
+   "US"
+  ],
+  "cost": "IDR 150,000 levy + e-VOA (fee: verify)",
+  "apply_before": "Before departure",
+  "advisor_note": "Levy applies to Bali; the e-VOA applies to Indonesia generally. Confirm the current e-VOA fee on evisa.imigrasi.go.id.",
+  "verify_before_sending": true,
+  "block": "Indonesia & Bali Entry\nU.S. citizens visiting Indonesia need a visa on arrival, which we recommend obtaining in advance as an electronic visa on arrival (e-VOA) through https://evisa.imigrasi.go.id/. Visitors to Bali also pay a one-time tourist levy of IDR 150,000 (about US$10) per person, per trip, which you can pay ahead at https://lovebali.baliprov.go.id/."
+ },
+ {
+  "code": "Visit Japan Web",
+  "name": "Japan: no visa; JESTA planned",
+  "status": "live",
+  "verified": "2026-12-02",
+  "url": "https://www.vjw.digital.go.jp/",
+  "countries": [
+   "Japan"
+  ],
+  "applies_to": [
+   "US"
+  ],
+  "cost": "Free",
+  "apply_before": "Optional: Visit Japan Web before arrival",
+  "advisor_note": "JESTA (electronic travel authorization) is planned for fiscal 2028; not required yet.",
+  "block": "Japan\nU.S. citizens don't need a visa for short tourist visits to Japan. To speed up arrival, you can register your immigration and customs details in advance on Visit Japan Web (https://www.vjw.digital.go.jp/) and show the QR codes on arrival."
+ }
+]

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>%%TITLE%%</title>
+<meta name="claude:search" content="A shared trip tracker for a small travel agency. People move trips along a board or list, open one to edit its dates, payments and bookings, work through to-dos, and see which commissions are still unpaid. Clean, in the agency's colors. Similar to a light CRM or kanban board.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+%%FONTS%%
+<style>
+:root{color-scheme:light dark;%%LIGHT%%}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){%%DARK%%}}
+:root[data-theme=dark]{color-scheme:dark;%%DARK%%}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.5 var(--sans);overflow-x:clip}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}h1,h2,h3{font-family:var(--heading);font-weight:400;line-height:1.1}ul{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+:focus-visible{outline:2px solid var(--primary-deep);outline-offset:2px}
+.in{max-width:1320px;margin:auto;padding-inline:max(16px,3vw)}
+#made{background:var(--ink);color:var(--ground);font-size:14px;padding-block:8px}
+header .in{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;padding-block:12px}
+.logo{height:34px;width:auto;max-width:200px;display:block;object-fit:contain}span.logo{font:400 24px/34px var(--heading);height:auto}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) img.logo{background:#fff;padding:4px 8px;height:38px}}:root[data-theme=dark] img.logo{background:#fff;padding:4px 8px;height:38px}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
+nav a{flex:none;padding:10px 12px;color:var(--body);text-decoration:none;border-bottom:2px solid transparent}nav a[aria-current]{color:var(--ink);border-color:var(--ink);font-weight:600}
+nav small{font-size:13px;color:var(--muted);margin-left:5px;font-weight:400}
+#sum{background:var(--block);color:var(--on-block)}
+#sum .in{display:grid;grid-template-columns:repeat(5,1fr)}
+#sum button{display:grid;align-content:start;padding:22px 14px 20px 0;border-bottom:4px solid transparent;min-height:44px}#sum button+button{padding-left:18px;border-left:1px solid var(--block-rule)}
+#sum b{display:block;font:400 clamp(30px,3.6vw,46px)/1 var(--heading);margin-bottom:8px}#sum span{display:block;font-size:14px;line-height:1.3}
+#sum button[aria-pressed=true]{background:var(--block-on);border-bottom-color:currentColor}#sum :focus-visible{outline-color:currentColor;outline-offset:-4px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:18px 14px}
+.bar h1{font-size:34px;margin-right:auto}
+input,select,textarea{background:var(--ground);border:1px solid var(--line);border-radius:var(--radius);padding:9px 11px;min-height:44px;width:100%;font-size:16px}
+textarea{min-height:88px;resize:vertical;display:block}
+.bar input{width:200px}.bar select{width:auto;max-width:180px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:99px;background:var(--act);color:var(--on-act);font:500 16px/1.2 var(--sans);white-space:nowrap}
+.btn.o{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.btn:hover{filter:brightness(1.12)}
+.btn.s{min-height:36px;padding:0 14px;font-size:14px}
+.top p{font-size:15px;color:var(--body);margin-top:6px}.top .fl{font-size:15px;margin-top:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}.seg button{padding:0 16px;min-height:42px}.seg [aria-pressed=true]{background:var(--ink);color:var(--ground)}
+main{padding-bottom:64px;min-height:50vh}
+#on{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-bottom:12px;color:var(--body);font-size:15px}#on:empty{display:none}
+.lk{color:var(--primary-deep);text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.board{display:flex;gap:14px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x proximity;align-items:stretch}
+.col{flex:1 0 190px;scroll-snap-align:start;border-top:2px solid var(--ink);padding-top:10px;min-height:300px}.col.e{flex:.3 0 104px}
+.col h2{font:600 15px/1.3 var(--sans);display:flex;justify-content:space-between;margin-bottom:10px}.col h2 span{color:var(--muted);font-weight:400}
+.col.over{background:var(--wash)}
+.card{display:block;width:100%;background:var(--paper);border:1px solid var(--rule);border-radius:var(--radius);padding:14px;margin-bottom:10px}.card:hover{border-color:var(--primary-deep)}
+.card h3{font-size:21px;margin-bottom:4px;overflow-wrap:anywhere}.card p{font-size:14px;line-height:1.4;color:var(--body)}.card .w{color:var(--ink);font-weight:600;margin-top:8px}
+.card[draggable=true]{cursor:grab}
+.fl{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:14px;line-height:1.4;margin-top:6px}.late{color:var(--late);font-weight:600}.soft{color:var(--body)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:14px;font-weight:600;border-bottom:2px solid var(--ink);padding:0}th button,th span{display:block;padding:9px 14px 9px 0;width:100%;font-weight:600}
+td{border-bottom:1px solid var(--rule);padding:12px 14px 12px 0;vertical-align:top;font-size:15px}td b{font-weight:600}td .lk{font-weight:600;text-align:left}td small{display:block;font-size:14px;color:var(--body)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}th.n button{text-align:right}
+tr.go{cursor:pointer}tr.go:hover td{background:var(--wash)}
+h2.g{font-size:25px;margin:28px 0 6px}h2.g:first-child{margin-top:4px}h2.g small{font:400 15px var(--sans);color:var(--muted);margin-left:8px}
+.none{border-top:2px solid var(--ink);padding:34px 0;max-width:60ch}.none h2{font-size:28px;margin-bottom:8px}.none .btn{margin-top:18px}
+.acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+dialog{border:0;padding:0;margin:0 0 0 auto;width:min(620px,100vw);max-width:none;height:100dvh;max-height:none;background:var(--ground);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(18,18,23,.45)}
+.top{position:sticky;top:0;background:var(--ground);border-bottom:1px solid var(--rule);display:flex;gap:12px;align-items:flex-start;padding:18px 22px 14px;z-index:1}.top>div{flex:1}.top h2{font-size:30px;overflow-wrap:anywhere}
+.x{width:44px;height:44px;flex:none;display:grid;place-items:center;font-size:26px;line-height:1;margin:-6px -10px 0 0}
+.sec{padding:18px 22px 4px}.sec>h3{font-size:21px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}.f .wd{grid-column:1/-1}.f label{display:block;font-size:14px;color:var(--body);margin-bottom:4px}.f div>a{font-size:14px;color:var(--primary-deep)}
+.hide{-webkit-text-security:disc}
+.rows li{border-top:1px solid var(--rule);display:flex;gap:12px;align-items:center;padding:8px 0;font-size:15px}.rows li>*:first-child{flex:1}.rows small{display:block;color:var(--body);font-size:14px}
+summary{cursor:pointer;min-height:44px;padding-block:9px;font:400 21px/1.2 var(--heading)}
+.end{padding:22px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.time{display:grid;grid-template-columns:minmax(0,1fr) 88px 84px;gap:8px 16px;align-items:center;border-bottom:1px solid var(--rule);padding:8px 0}.time label.c{display:flex;gap:8px;align-items:center;min-height:44px}.time input[type=checkbox]{width:20px;min-height:20px;height:20px;accent-color:var(--primary-deep)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#17181c;color:#fff;border-radius:99px;padding:6px 8px 6px 20px;display:flex;gap:14px;align-items:center;max-width:calc(100vw - 32px);font-size:15px;min-height:48px;z-index:9;border:1px solid #55585f}#toast[hidden]{display:none}#toast button{min-height:36px;padding:0 14px;text-decoration:underline;color:#fff}#toast span{padding-right:6px}
+h2.g small .lk{margin-right:10px}h2.g small [aria-current]{color:var(--ink);font-weight:600;text-decoration:none}.wide{overflow-x:auto}
+@media(max-width:820px){#sum .in{grid-template-columns:repeat(6,1fr)}#sum button{grid-column:span 2;padding-block:14px 12px}#sum button:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--block-rule)}#sum button:nth-child(4){border-left:0;padding-left:0}nav{margin-left:0;width:100%}.bar h1{flex:1}.bar .btn{order:1}.bar input{order:2;flex:1 1 220px}.bar select{order:3;flex:1;max-width:none}.seg{order:3}.bar::after{content:"";order:1;width:100%}}
+@media(max-width:600px){.bar input{flex-basis:100%}.board{display:block}.col{min-height:0;margin-bottom:22px}.col.e{display:none}.f{grid-template-columns:1fr}
+.stack thead{display:none}.stack tr{display:grid;border-bottom:1px solid var(--rule);padding-block:10px}.stack td{border:0;padding:2px 0;text-align:left!important}.stack td[data-l]:not([data-l=""])::before{content:attr(data-l) ": ";color:var(--muted)}.stack td:empty{display:none}.acts{justify-content:flex-start;padding-top:6px}}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:in .18s ease-out}@keyframes in{from{transform:translateX(24px);opacity:.4}}}
+</style>
+</head>
+<body>
+%%NOTE%%<header><div class="in">%%LOGO%%<nav id="nav" aria-label="Tracker"></nav></div></header>
+<section id="sum" aria-label="At a glance"><div class="in"></div></section>
+<main class="in"><div class="bar" id="bar"></div><div id="on"></div><div id="out"><p>Loading the trips…</p></div></main>
+<dialog id="box" aria-labelledby="boxh"></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="application/json" id="cfg">%%CONFIG%%</script>
+<script>
+{
+const C=JSON.parse(document.getElementById('cfg').textContent),$=i=>document.getElementById(i);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const KEY=C.ids,D={Trips:new Map,Bookings:new Map,Tasks:new Map,Settings:new Map,Content:new Map},got={},COL=t=>t.toLowerCase();
+let S={tab:'trips',view:'board',who:'',q:'',f:'',closed:false,sort:{},open:null,form:null},db=null,write=true,note='Loading the trips…',shown='';
+try{Object.assign(S,JSON.parse(localStorage.getItem('tracker-view')||'{}'),{open:null,form:null,q:'',f:''})}catch{}
+const keep=()=>{try{localStorage.setItem('tracker-view',JSON.stringify({view:S.view,who:S.who,closed:S.closed}))}catch{}};
+
+/* dates and money */
+const two=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate()),today=()=>iso(new Date);
+const num=s=>/^\d{4}-\d\d-\d\d$/.test(s||'')?Date.parse(s+'T00:00Z')/864e5:NaN,gap=s=>num(s)-num(today());
+const say=s=>{if(isNaN(num(s)))return s||'';const d=new Date(s+'T00:00Z'),y=s.slice(0,4)!==today().slice(0,4);return d.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC',...(y?{year:'numeric'}:{})})};
+const cash=n=>C.symbol+Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2}),amt=v=>{const n=parseFloat(String(v??'').replace(/[^\d.-]/g,''));return isNaN(n)?0:n};
+const days=n=>n===0?'today':n===1?'tomorrow':n===-1?'yesterday':n>0?`in ${n} days`:`${-n} days ago`;
+
+/* what a trip needs */
+const all=t=>[...D[t].entries()].map(([id,d])=>({...d,$:id}));
+const rule=r=>{const x=C.rules[r]||{days:0,on:true},v=String(D.Settings.get(r)?.Days??(x.on?x.days:'off')).trim(),n=parseInt(v);return/^(off|no|never|none)$/i.test(v)?Infinity:isNaN(n)?x.days:Math.max(0,n)};
+const gone=t=>C.over.includes(t.Phase),later=t=>t.Phase===C.future;
+const booked=id=>all('Bookings').filter(b=>b['Trip ID']===id),jobs=id=>all('Tasks').filter(k=>k['Trip ID']===id&&!/^(Done|Skipped)$/.test(k.Status));
+const owes=t=>t['Final payment due']&&!t['Final payment paid date']&&!gone(t)&&!later(t);
+const loose=t=>gone(t)||gap(t['Return date'])<0?[]:booked(t['Trip ID']).filter(b=>/^(Requested|Held)$/.test(b.Status||''));
+const paid=b=>[...String(b.Notes||'').matchAll(/part paid\D{0,4}([\d,.]+)/gi)].reduce((n,m)=>n+amt(m[1]),0);
+const ended=b=>b['End date']||b['Start date'],
+ /* where amounts are kept off this page, a booking entered in the commission system is one that's still to be paid */
+ pays=b=>!b['Commission received']&&(C.amounts?amt(b['Commission expected'])>0:C.logs?!!b['Commission logged']:b.Status==='Confirmed'&&C.pays.includes(b.Type)&&!(b['Booked via']==='DMC'&&b.Type!=='DMC package')),due=b=>pays(b)&&-gap(ended(b))>=rule('COMMISSION_DUE');
+const F={
+ now:['Traveling now',t=>!later(t)&&gap(t['Depart date'])<=0&&gap(t['Return date'])>=0],
+ soon:['Leaving in the next 30 days',t=>!later(t)&&gap(t['Depart date'])>0&&gap(t['Depart date'])<=30],
+ pay:['Final payments due in 14 days',t=>owes(t)&&gap(t['Final payment due'])<=14],
+ loose:['Trips with something unconfirmed',t=>loose(t).length>0]};
+const mine=r=>!S.who||r.Advisor===S.who||r.Support===S.who;
+const trip=id=>[...D.Trips.values()].find(t=>t['Trip ID']===id);
+const hit=(r,...c)=>!S.q||c.some(k=>String(k??'').toLowerCase().includes(S.q.toLowerCase()));
+const trips=()=>all('Trips').filter(t=>mine(t)&&hit(t,t.Trip,t.Clients,t.Destination,t.Notes,t.Occasion)&&(S.closed||!gone(t)||S.q)&&(!S.f||F[S.f][1](t)));
+const flags=t=>{const o=[];if(owes(t)){const g=gap(t['Final payment due']);if(g<0)o.push([1,'Payment overdue']);else if(g<=14)o.push([1,'Payment due '+say(t['Final payment due'])])}
+ const u=loose(t).length;if(u)o.push([1,u+' not confirmed']);
+ if(C.insurance&&t['Deposit paid date']&&!(gap(t['Depart date'])<=0)&&!/^(Purchased|Declined)$/.test(t.Insurance||'')&&!gone(t)&&!later(t))o.push([0,t.Insurance==='Quoted'?'Insurance sent':'Insurance open']);
+ if(t['Waiting on']&&!gone(t)&&!later(t)&&!F.now[1](t))o.push([0,'Waiting on '+(t['Waiting on']==='Us'?t.Advisor||'us':t['Waiting on']==='Client'?'the client':'a supplier')]);
+ const j=jobs(t['Trip ID']).length;if(j)o.push([0,j+' to do']);return o};
+/* the same reasons as pulse.overview in the engine: what a boss would want to know without being copied */
+const stuck=t=>{const o=[],planning=C.planning.includes(t.Phase),q=-gap(t['Last client touch']||t['Inquiry date']);if(gone(t)||later(t))return o;
+ if(!t.Advisor)o.push([q||0,'Nobody leads it yet']);
+ if(planning&&q>=rule('STALE_TRIP'))o.push([q,`No client contact in ${q} days`]);
+ if(owes(t)&&gap(t['Final payment due'])<0)o.push([-gap(t['Final payment due']),'Final payment overdue']);
+ for(const b of loose(t)){const g=gap(b['Start date']);if(g>=0&&g<=rule('UNCONFIRMED_BOOKING'))o.push([rule('UNCONFIRMED_BOOKING')-g,`${b.Supplier||b.Booking} not confirmed, starts ${days(g)}`])}
+ for(const k of jobs(t['Trip ID'])){const a=-gap(k.Created);if(a>=3&&(k.Status==='Drafted'||k.Kind==='Flag'))o.push([a,(k.Status==='Drafted'?'Draft not sent':'Waiting for a decision')+` for ${a} days: ${String(k.Task||'').split(' · ')[0]}`])}
+ return o.sort((a,b)=>b[0]-a[0])};
+const chips=t=>{const f=flags(t);return f.length?`<div class="fl">${f.map(([l,x])=>`<span class="${l?'late':'soft'}">${esc(x)}</span>`).join('')}</div>`:''};
+const when=t=>{const a=gap(t['Depart date']),b=gap(t['Return date']);if(isNaN(a))return'No dates yet';if(a>0)return`Leaves ${say(t['Depart date'])}`+(a<=60?`, ${days(a)}`:'');if(b>=0)return`Traveling, back ${say(t['Return date'])}`;return`Back ${say(t['Return date']||t['Depart date'])}`};
+const short=t=>t.Clients||t.Trip||t['Trip ID'];
+
+/* saving: one write at a time for each record, with undo */
+const line={};
+const path=(t,id)=>db.collection(COL(t)).doc(id);
+const run=(t,id,go)=>line[t+id]=(line[t+id]||Promise.resolve()).then(go);
+const TOAST=$('toast'),toast=(m,undo)=>{const e=TOAST;clearTimeout(toast.t);e.innerHTML=`<span>${esc(m)}</span>`+(undo?'<button>Undo</button>':'');e.hidden=false;if(undo)e.lastChild.onclick=()=>{e.hidden=true;undo()};toast.t=setTimeout(()=>e.hidden=true,undo?8000:4500);(($('box').open)?$('box'):document.body).append(e)};
+const fail=e=>{if(e?.code==='invalid_argument'&&write===null){write=false;toast('You can look, but only people with edit access can change this.')}else toast(e?.code==='quota_exceeded'?'Nothing was saved: this tracker is full. Delete old trips first.':'That didn’t save. Check your connection and try again.');draw()};
+const put=(t,id,ch,msg='Saved')=>{const old=D[t].get(id)||{},was=Object.fromEntries(Object.keys(ch).map(k=>[k,old[k]??'']));if(Object.keys(ch).every(k=>String(was[k])===String(ch[k])))return;
+ return run(t,id,()=>path(t,id).update(ch)).then(()=>toast(msg,()=>run(t,id,()=>path(t,id).update(was)).then(()=>toast('Put back')).catch(fail))).catch(fail)};
+const make=(t,d)=>{const id=C.doc(d[KEY[t]]);return run(t,id,()=>path(t,id).set(d)).then(()=>id)};
+C.doc=k=>String(k).replace(/\|/g,'~').replace(/[^A-Za-z0-9_\-.~:@+]/g,'_').slice(0,190);
+const drop=(t,id)=>{const lot=[[t,id,D[t].get(id)]];if(t==='Trips'){const k=D.Trips.get(id)['Trip ID'];for(const x of['Bookings','Tasks'])for(const r of all(x))if(r['Trip ID']===k)lot.push([x,r.$,D[x].get(r.$)])}
+ shut();Promise.all(lot.map(([a,b])=>run(a,b,()=>path(a,b).delete()))).then(()=>toast('Deleted',()=>Promise.all(lot.map(([a,b,d])=>run(a,b,()=>path(a,b).set({...d})))).then(()=>toast('Put back')).catch(fail))).catch(fail)};
+
+/* lists */
+const TABS=[['trips','Trips'],['todos','To-dos'],...(C.everyone.length>1?[['team','Team']]:[]),...(C.commissions?[['commissions','Commissions']]:[]),['bookings','Bookings'],...(C.content?[['content','Blog and social']]:[]),['timing','Timing']];
+const sorted=(rows,k,get)=>{const s=S.sort[k];if(!s)return rows;const[c,dir]=s;return rows.sort((a,b)=>{const x=get(a,c),y=get(b,c);if(x===''||x==null)return 1;if(y===''||y==null)return-1;return(typeof x==='number'?x-y:String(x).localeCompare(String(y)))*dir})};
+const table=(k,cols,rows,cell,open)=>`<table class="stack"><thead><tr>${cols.map(([h,c,n])=>`<th class="${n?'n':''}"${c&&S.sort[k]?.[0]===c?` aria-sort="${S.sort[k][1]>0?'ascending':'descending'}"`:''}>${c?`<button data-sort="${k}|${esc(c)}">${esc(h)}${S.sort[k]?.[0]===c?(S.sort[k][1]>0?' ↑':' ↓'):''}</button>`:`<span>${esc(h)}</span>`}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr class="${open?'go':''}" ${open?`data-open="${open}|${esc(r.$)}"`:''}>${cell(r).map((x,i)=>`<td class="${cols[i][2]?'n':''}" data-l="${i?esc(cols[i][0]):''}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const link=(t,id,x)=>`<button class="lk" data-k="${t}${esc(id)}" data-open="${t}|${esc(id)}">${esc(x)}</button>`;
+const none=(h,p,b='')=>`<div class="none"><h2>${h}</h2><p>${p}</p>${write!==false?b:''}</div>`;
+const byDate=k=>(a,b)=>(a[k]||'9').localeCompare(b[k]||'9');
+const V={
+ trips(){const rows=trips();
+  if(!D.Trips.size)return none('No trips yet','Add the first one here, or ask your assistant to fill the tracker in from your email.','<button class="btn" data-new="Trips">Add a trip</button>');
+  if(!rows.length)return none('Nothing matches','Try another name, or clear the filter above.');
+  if(S.view==='list')return table('t',[['Trip','Trip'],['Dates','Depart date'],['Step','Phase'],['Advisor','Advisor'],['Final payment','Final payment due'],['Needs attention']],sorted(rows.sort(byDate('Depart date')),'t',(r,c)=>c==='Phase'?C.phases.indexOf(r.Phase):r[c]),t=>[link('Trips',t.$,short(t))+`<small>${esc(t.Destination)}</small>`,esc(when(t)),esc(t.Phase),esc(t.Advisor)+(t.Support?`<small>with ${esc(t.Support)}</small>`:''),t['Final payment paid date']?'Paid':t['Final payment due']?C.amounts?`${cash(amt(t['Final payment amount']))}<small>due ${esc(say(t['Final payment due']))}</small>`:'Due '+esc(say(t['Final payment due'])):'',flags(t).map(([l,x])=>`<span class="${l?'late':'soft'}">${esc(x)}</span>`).join('<br>')],'Trips');
+  const known=C.phases.filter(p=>!C.over.includes(p)||S.closed||S.q&&rows.some(t=>t.Phase===p)),extra=[...new Set(rows.map(r=>r.Phase||'No step'))].filter(p=>!C.phases.includes(p));
+  return`<div class="board">${[...known,...extra].map(p=>{const r=rows.filter(t=>(t.Phase||'No step')===p).sort(byDate('Depart date'));return`<section class="col${r.length?'':' e'}" data-col="${esc(p)}"><h2>${esc(p)}<span>${r.length||''}</span></h2>${r.map(t=>`<button class="card" data-k="c${esc(t.$)}" data-open="Trips|${esc(t.$)}" ${write!==false?'draggable="true"':''}><h3>${esc(short(t))}</h3><p>${esc(t.Destination)}</p><p class="w">${esc(when(t))}</p><p>${esc(t.Advisor||'No advisor')}${t.Support?', with '+esc(t.Support):''}</p>${chips(t)}</button>`).join('')}</section>`}).join('')}</div>`},
+ todos(){const rows=all('Tasks').filter(k=>(!S.who||k.Advisor===S.who)&&hit(k,k.Task,k.Notes)&&(S.closed||!/^(Done|Skipped)$/.test(k.Status))).sort(byDate('Due'));
+  if(!rows.length)return none('Nothing to do','Your assistant adds to-dos here each morning. You can add your own too.','<button class="btn" data-new="Tasks">Add a to-do</button>');
+  return[['Drafted','Drafts to read and send'],['To do','To do'],['Done','Done'],['Skipped','Skipped']].map(([s,h])=>{const r=rows.filter(k=>(k.Status||'To do')===s);return r.length?`<h2 class="g">${h}<small>${r.length}</small></h2>`+table('k'+s,[['What','Task'],['Due','Due'],['Who','Advisor'],['']],sorted(r,'k'+s,(a,c)=>a[c]),k=>[link('Tasks',k.$,k.Task)+(k.Notes?`<small>${esc(String(k.Notes).replace(/\b\d{4}-\d\d-\d\d\b/g,say))}</small>`:'')+(/^https:\/\//.test(k['Draft link']||'')?`<a class="lk" href="${esc(k['Draft link'])}">Open the draft</a>`:''),`<span class="${gap(k.Due)<0&&s!=='Done'&&s!=='Skipped'?'late':''}">${esc(say(k.Due))}</span>`,esc(k.Advisor),write!==false&&!/Done|Skipped/.test(s)?`<div class="acts"><button class="btn s" data-k="d${esc(k.$)}" data-set="Tasks|${esc(k.$)}|Status|Done">Done</button><button class="btn s o" data-k="s${esc(k.$)}" data-set="Tasks|${esc(k.$)}|Status|Skipped">Skip</button></div>`:'']):''}).join('')},
+ team(){const live=all('Trips').filter(t=>!gone(t)),now=live.filter(t=>!later(t)),steps=[...C.phases.filter(p=>!C.over.includes(p)&&p!==C.future),...new Set(now.map(t=>t.Phase||'No step').filter(p=>!C.phases.includes(p)))],bad=t=>stuck(t).length,who=p=>live.filter(t=>(t.Advisor||'')===p),names=[...new Set([...C.everyone,...live.map(t=>t.Advisor||'')])].filter(p=>who(p).length);
+  if(!D.Trips.size)return none('No trips yet','Once there are trips, this shows who leads what and which ones are stuck.');
+  const S1=live.filter(bad).sort((a,b)=>(stuck(b)[0][0])-(stuck(a)[0][0]));
+  const y=S.year||today().slice(0,4),out=all('Trips').filter(t=>C.booked.includes(t.Phase)&&num(t['Depart date'])),ys=[...new Set([today().slice(0,4),...[...out,...now.filter(t=>num(t['Depart date']))].map(t=>t['Depart date'].slice(0,4))])].sort(),every=y==='All',yr=out.filter(t=>every||t['Depart date'].slice(0,4)===y),plan=now.filter(t=>num(t['Depart date'])&&!C.booked.includes(t.Phase)&&(every||t['Depart date'].slice(0,4)===y)),part=t=>every?t['Depart date'].slice(0,4):t.Advisor||'',cols=every?ys:[...new Set([...C.everyone,...yr.map(part)])].filter(p=>yr.some(t=>part(t)===p)),n=(m,p,r=yr)=>r.filter(t=>(!m||t['Depart date'].slice(5,7)===m)&&(p==null||part(t)===p)).length||'';
+  return`<h2 class="g">Stuck<small>${S1.length||'nothing right now'}</small></h2>`+(S1.length?table('st',[['Trip'],['Who leads it'],['Whose move'],['Why']],S1,t=>[link('Trips',t.$,short(t))+`<small>${esc(t.Destination)}</small>`,esc(t.Advisor||'Nobody yet'),esc({Us:t.Advisor||'Us',Client:'The client',Supplier:'A supplier'}[t['Waiting on']]||''),stuck(t).slice(0,3).map(x=>esc(x[1])).join('<br>')],'Trips'):'')
+  +`<h2 class="g">Who has what<small>each trip counted once, for the person who leads it</small></h2><div class="wide">`+table('wh',[['Person'],...steps.map(s=>[s,,1]),['Total',,1],...(C.phases.includes(C.future)?[[C.future,,1]]:[]),['Stuck',,1]],[...names,null],p=>{const r=p==null?live:who(p),a=r.filter(t=>!later(t)),z=v=>String(v||'');return[p==null?'<b>Everyone</b>':`<button class="lk" data-k="w${esc(p)}" data-person="${esc(p)}">${esc(p||'No advisor yet')}</button>`,...steps.map(s=>z(a.filter(t=>(t.Phase||'No step')===s).length)),`<b>${a.length}</b>`,...(C.phases.includes(C.future)?[z(r.length-a.length)]:[]),z(r.filter(bad).length)]})+'</div>'
+  +`<h2 class="g">Booked trips by departure month<small>${[...ys,...(ys.length>1?['All']:[])].map(v=>`<button class="lk" data-k="y${v}" data-year="${v}" ${v===y?'aria-current="true"':''}>${v==='All'?'All years':v}</button>`).join(' ')}</small></h2>`+(yr.length||plan.length?`<div class="wide">`+table('mo',[['Month'],...cols.map(p=>[p||'No advisor',,1]),['Total',,1],['Still being planned',,1]],[...Array(12)].map((_,i)=>two(i+1)).filter(m=>n(m)||n(m,null,plan)).concat(''),m=>[m?new Date('2000-'+m+'-01T00:00Z').toLocaleDateString('en-US',{month:'long',timeZone:'UTC'}):`<b>${every?'All':'Year'}</b>`,...cols.map(p=>String(n(m,p))),`<b>${n(m)}</b>`,String(n(m,null,plan))])+'</div>':`<p>No trips leave in ${y}.</p>`)},
+ commissions(){const b=all('Bookings').map(x=>({...x,t:trip(x['Trip ID'])||{}})).filter(x=>x.Status!=='Cancelled'&&mine(x.t)&&hit(x,x.Supplier,x.t.Trip,x.City)),
+   A=b.filter(due).sort((a,c)=>num(ended(a))-num(ended(c))),W=b.filter(x=>pays(x)&&!due(x)).sort((a,c)=>num(ended(a))-num(ended(c))),M=b.filter(x=>C.amounts&&/^(Hotel|Cruise|DMC package)$/.test(x.Type)&&gap(ended(x))<0&&!amt(x['Commission expected'])&&!x['Commission received']);
+  const sect=(h,r,late,add)=>r.length?`<h2 class="g">${h}<small>${add}</small></h2>`+table('m'+h,[['Supplier','Supplier'],['Trip','Trip ID'],['Stay ended','End date'],...(C.amounts?[['Expected','Commission expected',1]]:[]),['']],sorted(r,'m'+h,(x,c)=>c==='Commission expected'?amt(x[c]):x[c]),x=>[link('Bookings',x.$,x.Supplier||x.Booking)+`<small>${esc(x.City)}</small>`,esc(x.t.Trip||x['Trip ID'])+`<small>${esc(x.t.Advisor)}</small>`,`${esc(say(ended(x)))}<small class="${late?'late':''}">${gap(ended(x))<0?esc(days(gap(ended(x)))):''}</small>`,...(C.amounts?[amt(x['Commission expected'])?cash(amt(x['Commission expected']))+(paid(x)?`<small>${cash(paid(x))} received</small>`:''):'']:[]),write!==false&&late?`<div class="acts"><button class="btn s" data-k="p${esc(x.$)}" data-set="Bookings|${esc(x.$)}|Commission received|${today()}">Mark paid</button></div>`:'']):'';
+  const sum=r=>!C.amounts?r.length:cash(r.reduce((n,x)=>n+amt(x['Commission expected'])-paid(x),0));
+  return sect('Owed',A,1,sum(A))+sect('No amount entered',M,0,'stays that have ended')+sect('Not due yet',W,0,sum(W))||none('No commission to chase','When a stay ends and its commission hasn’t come in, it shows here.')},
+ bookings(){const r=all('Bookings').map(b=>({...b,t:trip(b['Trip ID'])||{}})).filter(b=>mine(b.t)&&hit(b,b.Booking,b.Supplier,b.City,b['Confirmation #'],b.t.Trip)&&(S.closed||S.q||!gone(b.t))).sort(byDate('Start date'));
+  if(!r.length)return none('No bookings to show','Open a trip to add its hotels, flights and transfers.');
+  return table('b',[['Booking','Booking'],['Trip','Trip ID'],['Starts','Start date'],['Confirmation','Confirmation #'],['Status','Status']],sorted(r,'b',(b,c)=>b[c]),b=>[link('Bookings',b.$,b.Booking||b.Supplier)+`<small>${esc(b.Type)}</small>`,esc(b.t.Clients||b['Trip ID']),esc(say(b['Start date'])),esc(b['Confirmation #']||''),`<span class="${/^(Requested|Held)$/.test(b.Status)?'late':''}">${esc(b.Status)}</span>`])},
+ content(){const r=all('Content').filter(c=>hit(c,c['Title / hook'],c.Theme,c.Notes)&&(S.closed||!/^(Published|Skipped)$/.test(c.Status))).sort(byDate('Publish on'));
+  if(!r.length)return none('No posts planned','Your assistant adds ideas and drafts here.');
+  return table('n',[['Post','Title / hook'],['Channel','Channel'],['Status','Status'],['Goes out','Publish on']],sorted(r,'n',(a,c)=>a[c]),c=>[link('Content',c.$,c['Title / hook']||c.Key),esc(c.Channel),esc(c.Status),esc(say(c['Publish on']))])},
+ timing(){return`<p style="max-width:62ch;margin-bottom:14px">These numbers tell your assistant when to act. Change one here and it follows it the next time it runs.</p>`+Object.entries(C.rules).map(([r,x])=>{const n=rule(r),off=n===Infinity;return`<div class="time"><span id="l-${r}">${esc(x.what)}</span><input type="number" min="0" id="n-${r}" data-rule="${r}" aria-labelledby="l-${r}" value="${off?'':n}" ${off||write===false?'disabled':''}><label class="c"><input type="checkbox" id="o-${r}" data-rule-on="${r}" ${off?'':'checked'} ${write===false?'disabled':''}>On</label></div>`}).join('')}};
+
+/* one record, in the side panel */
+const G={Trips:[['The trip',['Trip','Clients','Client email','Client type','Destination','Trip type','Phase','Waiting on','Occasion','Advisor','Support','Preferences','Notes']],['Dates',['Depart date','Return date','Inquiry date','Last client touch']],['Money and cover',['Trip total','Planning fee paid','Deposit paid date','Final payment due','Final payment amount','Final payment paid date','Insurance','Insurance updated','Insurance form signed']],['Getting ready',['Air booked by','Entry requirements','Entry info sent','Passports checked','QA done','Final docs sent','Arrival check-in sent','Welcome home sent','DMC','Destination timezone']],['Links',['Itinerary link','CRM link','Mobile itinerary slug','Mobile itinerary passcode']]],
+ Bookings:[['Booking',['Booking','Type','Supplier','City','Start date','End date','Status','Confirmation #','Booked via','Notes']],['Sent and confirmed',['Concierge intro sent','VIP note sent','Reconfirmed']],['Commission',['Commission logged','Commission expected','Commission received']]],
+ Tasks:[['To-do',['Task','Due','Advisor','Status','Kind','Draft link','Notes']]],Content:[['Post',['Title / hook','Channel','Theme','Status','Week of','Publish on','Approved by','Approved date','Draft link','Assets link','Approval link','Published URL','Notes']]]};
+const NAME={Phase:'Step','DMC':'Local supplier (DMC)','QA done':'Itinerary checked','Mobile itinerary slug':'Trip page name','Mobile itinerary passcode':'Trip page passcode','Kind':'Type','Client type':'New or returning','Commission logged':'Entered in commission system'};
+const wide=c=>/^(Trip|Task|Booking|Notes|Preferences|Clients|Title \/ hook|.*link|Published URL)$/.test(c);
+const field=(t,c,v,pre)=>{const k=(C.tabs[t].find(x=>x[0]===c)||[c,null])[1],id=pre+c.replace(/\W+/g,'-').toLowerCase(),a=`id="${id}" data-c="${esc(c)}" ${write===false?'disabled':''}`;
+ const w=Array.isArray(k)?`<select ${a}><option value=""></option>${(k.includes(v)||!v?k:[v,...k]).map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select>`:c==='Notes'||c==='Preferences'?`<textarea ${a}>${esc(v)}</textarea>`:k==='date'?(v&&isNaN(num(v))?`<input ${a} value="${esc(v)}">`:`<input type="date" ${a} value="${esc(v)}">`):`<input ${a} ${k==='money'?'inputmode="decimal"':''} ${/passcode/.test(c)?'class="hide" autocomplete="off"':''} value="${esc(v)}">`;
+ return`<div class="${wide(c)?'wd':''}"><label for="${id}">${esc(NAME[c]||c)}</label>${w}${/^https:\/\//.test(v||'')?`<a href="${esc(v)}">Open</a>`:''}${/passcode/.test(c)&&v?`<button class="lk" type="button" data-show="${id}">Show</button>`:''}</div>`};
+const subs=t=>{const id=t['Trip ID'],b=booked(id).sort(byDate('Start date')),j=all('Tasks').filter(k=>k['Trip ID']===id).sort(byDate('Due')),add=x=>write!==false?`<button class="btn s o" data-new="${x}|${esc(id)}">Add</button>`:'';
+ return`<div class="sec"><h3>Bookings ${add('Bookings')}</h3><ul class="rows">${b.map(x=>`<li><span>${link('Bookings',x.$,x.Booking||x.Supplier)}<small>${esc([say(x['Start date']),x['Confirmation #']].filter(Boolean).join(', '))}</small></span><span class="${/^(Requested|Held)$/.test(x.Status)?'late':'soft'}">${esc(x.Status)}</span></li>`).join('')||'<li><span>None yet</span></li>'}</ul></div><div class="sec"><h3>To-dos ${add('Tasks')}</h3><ul class="rows">${j.map(x=>`<li><span>${link('Tasks',x.$,x.Task)}<small>${esc([x.Due&&'Due '+say(x.Due),x.Advisor].filter(Boolean).join(', '))}</small></span><span class="soft">${esc(x.Status)}</span></li>`).join('')||'<li><span>None</span></li>'}</ul></div>${H[id]?.length?`<div class="sec"><details><summary>What’s been done (${H[id].length})</summary><ul class="rows">${H[id].map(x=>`<li><span>${esc(x.Action)}<small>${esc([say(String(x.When||'').slice(0,10)),x.Actor].filter(Boolean).join(', '))}</small></span></li>`).join('')}</ul></details></div>`:''}`};
+const H={},past=id=>{if(id in H)return;H[id]=[];db.collection('activity').where('Trip ID','==',id).get().then(s=>{H[id]=s.docs.map(d=>d.data()).sort((a,b)=>String(b.When).localeCompare(String(a.When))).slice(0,40);soon()}).catch(()=>{})};
+const box=$('box');let boxed='';
+const panel=()=>{if(S.form)return;if(!S.open){if(box.open)box.close();boxed='';return}
+ const[t,id]=S.open,d=D[t].get(id);if(!d){if(got[t]){S.open=null;boxed='';box.close()}return}
+ const key=t+'|'+id+'|'+write,title=t==='Trips'?short(d):t==='Bookings'?d.Booking||d.Supplier:t==='Tasks'?d.Task:d['Title / hook']||d.Key;
+ if(boxed!==key){boxed=key;const seen=new Set(G[t].flatMap(g=>g[1]).concat(KEY[t],'Trip ID','Trigger','Created')),rest=C.tabs[t].map(c=>c[0]).filter(c=>!seen.has(c)),up=t==='Bookings'||t==='Tasks'?[...D.Trips.entries()].find(([,x])=>x['Trip ID']===d['Trip ID']):null;
+  const secs=[...G[t],...(rest.length?[['Other',rest]]:[])].map(([h,cs],i)=>`<div class="sec"><h3>${h}</h3><div class="f">${cs.filter(c=>C.tabs[t].some(x=>x[0]===c)).map(c=>field(t,c,d[c]??'','e-')).join('')}</div></div>${t==='Trips'&&i===0?'<div id="subs"></div>':''}`).join('');
+  box.innerHTML=`<div class="top"><div><h2 id="boxh"></h2><div id="boxs"></div></div><button class="x" data-shut aria-label="Close">×</button></div>${up?`<div class="sec">${link('Trips',up[0],'Back to '+short(up[1]))}</div>`:''}${secs}<div class="end"><span>${esc(d[KEY[t]])}</span>${write!==false?`<button class="lk" data-del>Delete</button>`:''}</div>`;
+  box.append(TOAST);if(!box.open)box.showModal();box.scrollTop=0;box.querySelector('[data-shut]').focus()}
+ $('boxh').textContent=title||'Untitled';if(t==='Trips'){html($('boxs'),`<p>${esc(when(d))}</p>${chips(d)}`);past(d['Trip ID']);const s=$('subs'),h=subs(d);if(s.dataset.h!==h){s.dataset.h=h;s.innerHTML=h}}
+ for(const e of box.querySelectorAll('[data-c]'))if(e!==document.activeElement&&!e._go&&e.value!==String(d[e.dataset.c]??''))e.value=d[e.dataset.c]??''};
+const shut=()=>{S.open=S.form=null;boxed='';if(box.open)box.close();draw()};
+const NEW={Trips:['Add a trip',['Clients','Destination','Advisor','Client type','Client email','Depart date','Return date','Phase','Notes']],Bookings:['Add a booking',['Booking','Type','Supplier','City','Start date','End date','Status','Confirmation #','Booked via','Commission expected']],Tasks:['Add a to-do',['Task','Due','Advisor','Notes']]};
+const form=()=>{const{t,trip:k,v={}}=S.form,[h,cs]=NEW[t];boxed='';const base=t==='Trips'?{Phase:C.phases[0],Advisor:S.who}:t==='Tasks'?{Due:today(),Advisor:(k&&trip(k)?.Advisor)||S.who}:{Status:'Requested'};
+ box.innerHTML=`<form id="add"><div class="top"><div><h2 id="boxh">${h}</h2></div><button type="button" class="x" data-shut aria-label="Close">×</button></div><div class="sec"><div class="f">${cs.filter(c=>C.tabs[t].some(x=>x[0]===c)).map(c=>field(t,c,v[c]??base[c]??'','a-')).join('')}</div></div><div class="end"><button class="btn">${h}</button></div></form>`;
+ box.querySelector(`[data-c="${cs[0]}"]`).required=true;box.append(TOAST);if(!box.open)box.showModal();box.querySelector('[data-c]').focus()};
+const vals=()=>Object.fromEntries([...box.querySelectorAll('[data-c]')].map(e=>[e.dataset.c,e.value.trim()]));
+const clean=(t,c,v)=>v&&(C.tabs[t].find(x=>x[0]===c)||[])[1]==='money'?amt(v):v;
+box.addEventListener('submit',e=>{e.preventDefault();const{t,trip:k}=S.form,d=Object.fromEntries(Object.entries(vals()).filter(x=>x[1]).map(([c,v])=>[c,clean(t,c,v)])),r=Math.random().toString(36).slice(2,6).toUpperCase(),stamp=today().replace(/-/g,'');
+ if(t==='Trips'){const last=(d.Clients.replace(/\b(the|family)\b/gi,'').trim().split(/\s+/).pop()||'TRIP').normalize('NFD').replace(/[^A-Za-z]/g,'').toUpperCase()||'TRIP';let id=`T-${stamp}-${last}`;if(D.Trips.has(C.doc(id)))id+='-'+r;Object.assign(d,{'Trip ID':id,Trip:[last[0]+last.slice(1).toLowerCase(),d.Destination,d['Depart date']&&new Date(d['Depart date']+'T00:00Z').toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'})].filter(Boolean).join(' · '),'Inquiry date':today(),'Last client touch':today()})}
+ if(t==='Bookings')Object.assign(d,{'Booking ID':`B-${k.replace(/^T-/,'')}-${r}`,'Trip ID':k});
+ if(t==='Tasks')Object.assign(d,{Key:`MANUAL|${k||'none'}|${stamp}|${r}`,Trigger:'MANUAL',Kind:'Flag',Status:'To do',Created:today(),...(k?{'Trip ID':k}:{})});
+ make(t,d).then(id=>{const back=k&&[...D.Trips.keys()].find(x=>D.Trips.get(x)['Trip ID']===k);S.form=null;S.open=t==='Trips'?['Trips',id]:back?['Trips',back]:null;if(!S.open)box.close();draw();toast('Added')}).catch(fail)});
+
+/* drawing */
+const html=(e,h)=>{if(e._h===h)return;const a=document.activeElement,k=e.contains(a)&&(a.dataset.k||a.id),x=e.querySelector('.board')?.scrollLeft;e.innerHTML=e._h=h;if(x)e.querySelector('.board')?.scrollTo(x,0);if(k)(e.querySelector(`[data-k="${CSS.escape(k)}"]`)||$(k))?.focus()};
+const count=()=>{let n;const t=all('Trips').filter(x=>mine(x)&&!gone(x)),o=all('Bookings').filter(b=>due(b)&&b.Status!=='Cancelled'&&mine(trip(b['Trip ID'])||{}));return[['now',t.filter(F.now[1]).length,'traveling now'],['soon',t.filter(F.soon[1]).length,'leaving in the next 30 days'],['pay',n=t.filter(F.pay[1]).length,`final payment${n===1?'':'s'} due in 14 days`],['loose',n=t.reduce((n,x)=>n+loose(x).length,0),`booking${n===1?'':'s'} not confirmed`],...(C.commissions?[C.amounts?['owed',cash(o.reduce((n,b)=>n+amt(b['Commission expected'])-paid(b),0)),'commission owed']:['owed',o.length,`commission${o.length===1?'':'s'} to chase`]]:[])]};
+const draw=()=>{const open=all('Tasks').filter(k=>!/^(Done|Skipped)$/.test(k.Status)&&(!S.who||k.Advisor===S.who)).length;
+ html($('nav'),TABS.map(([k,n])=>`<a href="#${k}" data-k="n${k}" ${S.tab===k?'aria-current="page"':''}>${n}${k==='todos'&&open?`<small>${open}</small>`:''}</a>`).join(''));
+ html($('sum').firstChild,count().map(([k,n,l])=>`<button data-k="f${k}" data-f="${k}" aria-pressed="${k==='owed'?S.tab==='commissions':S.f===k&&S.tab==='trips'}"><b>${got.Trips&&got.Bookings?n:'·'}</b><span>${l}</span></button>`).join(''));
+ const T=S.tab,kb=T+write+S.view;
+ if($('bar')._k!==kb){$('bar')._k=kb;const was=document.activeElement?.dataset.view;$('bar').innerHTML=`<h1>${TABS.find(x=>x[0]===T)[1]}</h1>`+(T==='timing'||T==='team'?'':`<input type="search" id="q" placeholder="Search" aria-label="Search"><select id="who" aria-label="Whose">${['',...C.everyone].map(p=>`<option value="${esc(p)}">${p?esc(p):'Everyone'}</option>`).join('')}</select>`)+(T==='trips'?`<div class="seg" role="group" aria-label="View"><button data-view="board" aria-pressed="${S.view==='board'}">Board</button><button data-view="list" aria-pressed="${S.view==='list'}">List</button></div>`:'')+(T==='trips'&&write!==false?'<button class="btn" data-new="Trips">Add a trip</button>':T==='todos'&&write!==false?'<button class="btn" data-new="Tasks">Add a to-do</button>':'');if(was)$('bar').querySelector(`[data-view="${was}"]`)?.focus()}
+ for(const[i,v]of[['q',S.q],['who',S.who]]){const e=$(i);if(e&&e!==document.activeElement&&e.value!==v)e.value=v}
+ const hid={trips:'closed trips',todos:'finished to-dos',bookings:'closed trips',content:'published posts'}[T];
+ html($('on'),[note&&got.Trips?esc(note):'',S.f&&T==='trips'?`${F[S.f][0]} <button class="lk" data-f="${S.f}" data-k="clr">Clear</button>`:'',hid?`<button class="lk" data-closed data-k="cl">${S.closed?'Hide':'Show'} ${hid}</button>`:''].filter(Boolean).join(' '));
+ const o=$('out'),busy=T==='timing'&&o.contains(document.activeElement);if(!busy)html(o,got.Trips?V[T]():`<p>${esc(note)}</p>`);
+ panel()};
+let q=0;const soon=()=>{if(!q)q=setTimeout(()=>{q=0;draw()},20)};
+
+/* doing */
+document.addEventListener('click',e=>{const a=e.target.closest('[data-open],[data-new],[data-set],[data-f],[data-view],[data-sort],[data-closed],[data-shut],[data-show],[data-del],[data-person],[data-year]');if(!a){if(e.target===box&&e.clientX<box.getBoundingClientRect().left)shut();return}const d=a.dataset;
+ if('shut'in d)return shut();
+ if(d.show){const i=$(d.show),h=i.classList.toggle('hide');a.textContent=h?'Show':'Hide';return}
+ if('del'in d){const[t,id]=S.open,n=t==='Trips'?booked(D.Trips.get(id)['Trip ID']).length:0;if(a._sure)return drop(t,id);a._sure=1;a.textContent=n?`Delete this trip and its ${n} booking${n>1?'s':''}?`:'Yes, delete it';setTimeout(()=>{a._sure=0;a.textContent='Delete'},5000);return}
+ if(d.set){const[t,id,c,v]=d.set.split('|');return void put(t,id,{[c]:v},c==='Status'?(v==='Done'?'Marked done':'Skipped'):'Marked paid')}
+ if(d.new){const[t,k]=d.new.split('|');S.open=null;S.form={t,trip:k};return form()}
+ if(d.open){const i=d.open.indexOf('|');S.form=null;S.open=[d.open.slice(0,i),d.open.slice(i+1)];return draw()}
+ if(d.f){if(d.f==='owed'){location.hash=S.tab==='commissions'?'trips':'commissions';return}S.f=S.f===d.f&&S.tab==='trips'?'':d.f;if(S.tab!=='trips')location.hash='trips'}
+ if('person'in d){S.who=d.person;S.f='';keep();location.hash='trips'}
+ if(d.year)S.year=d.year;
+ if(d.view){S.view=d.view;keep()}
+ if(d.sort){const i=d.sort.indexOf('|'),k=d.sort.slice(0,i),c=d.sort.slice(i+1),s=S.sort[k];S.sort[k]=s?.[0]===c?[c,-s[1]]:[c,1]}
+ if('closed'in d){S.closed=!S.closed;keep()}
+ draw()});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;soon()}});
+document.addEventListener('change',e=>{const x=e.target,d=x.dataset;if(x.id==='who'){S.who=x.value;keep();return draw()}
+ if(d.rule||d.ruleOn){const r=d.rule||d.ruleOn,v=d.rule?Math.max(0,parseInt(x.value)||0):x.checked?C.rules[r].days:'off',row={Rule:r,Days:v,'What it controls':C.rules[r].what};x.blur();return void(D.Settings.has(r)?put('Settings',r,{Days:v}):make('Settings',row).then(()=>toast('Saved')).catch(fail))}
+ if(d.c&&S.open){const[t,id]=S.open;x._go=()=>{clearTimeout(x._t);x._go=null;if(!/^0/.test(x.value)||x.type!=='date')put(t,id,{[d.c]:clean(t,d.c,x.value.trim())})};if(x.type==='date')clearTimeout(x._t),x._t=setTimeout(()=>x._go?.(),1200);else x._go()}});
+document.addEventListener('focusout',e=>e.target._go?.());
+box.addEventListener('close',()=>{document.body.append(TOAST);if(S.open||S.form){S.open=S.form=null;boxed='';draw()}});
+let held=null;const over=c=>{for(const x of document.querySelectorAll('.col.over'))x.classList.remove('over');c?.classList.add('over')};
+document.addEventListener('dragstart',e=>{const c=e.target.closest?.('.card');if(c){held=c.dataset.open.split('|')[1];e.dataTransfer.setData('text/plain',held);e.dataTransfer.effectAllowed='move'}});
+document.addEventListener('dragover',e=>{const c=held&&e.target.closest?.('.col');if(c){e.preventDefault();over(c)}});
+document.addEventListener('drop',e=>{const c=held&&e.target.closest?.('.col');if(c){e.preventDefault();const id=held;held=null;over();put('Trips',id,{Phase:c.dataset.col},'Moved to '+c.dataset.col)}});
+document.addEventListener('dragend',()=>{held=null;over()});
+const route=()=>{const h=location.hash.slice(1);S.tab=TABS.some(t=>t[0]===h)?h:'trips';draw()};addEventListener('hashchange',route);
+
+/* start */
+const start=async was=>{if(was?.S){S={...S,...was.S};if(S.form)S.form.v=was.v}
+ route();if(S.form)form();
+ const wait=setTimeout(()=>{note='The trips are taking a while to arrive. Leave this open and they’ll appear.';draw()},10000);
+ db=await window.claude?.use?.('db')||null;const user=await window.claude?.use?.('user')||null;
+ if(!db){clearTimeout(wait);note='This tracker can’t be opened here. Open its link while signed in to Claude.';return draw()}
+ write=await user?.can?.('data.write')??null;if(write===false){clearTimeout(wait);note='You can’t see the trips yet. Ask the tracker’s owner to give you Contributor access in its Share menu.';return draw()}draw();
+ for(const t of['Trips','Bookings','Tasks','Settings',...(C.content?['Content']:[])])db.collection(COL(t)).onSnapshot(s=>{D[t]=new Map(s.docs.map(d=>[d.id,d.data()]));if(!s.metadata.fromCache||s.docs.length)got[t]=1;if(t==='Trips'&&!s.metadata.fromCache){clearTimeout(wait);note=''}soon()},()=>{clearTimeout(wait);note='The connection to the tracker was lost. Close this page and open it again.';got.Trips=got.Trips||0;draw()})};
+window.claude?.hot?.snapshot?.(()=>({S:{...S,sort:S.sort},v:S.form?vals():null}));
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

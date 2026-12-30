@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>%%TITLE%%</title>
+<meta name="claude:search" content="A private sales dashboard for the owners of a small travel agency. It shows sales, budgets and commission by month and by advisor for each year, lists the trips with no amount yet, and lets an owner open a trip to type one in. Clean, in the agency's colors. Similar to a small sales report.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+%%FONTS%%
+%%STYLE%%
+<style>
+#sum button{cursor:default}#sum button[data-go]{cursor:pointer}#sum b{font-size:clamp(24px,2.9vw,38px)}
+.bar .yr{width:auto}
+td .m{display:block;height:4px;background:var(--act);margin-top:5px;margin-left:auto;border-radius:2px}
+tr.all td{border-top:2px solid var(--ink);border-bottom:0;font-weight:600}
+.pair{display:grid;gap:0 48px}@media(min-width:1000px){.pair{grid-template-columns:1.15fr 1fr}}
+.why{max-width:66ch;color:var(--body);font-size:15px;margin-top:22px}
+</style>
+</head>
+<body>
+%%NOTE%%<header><div class="in">%%LOGO%%<nav id="nav" aria-label="Pages"></nav></div></header>
+<section id="sum" aria-label="The year at a glance"><div class="in"></div></section>
+<main class="in"><div class="bar" id="bar"></div><div id="on"></div><div id="out"><p>Loading the figures…</p></div></main>
+<dialog id="box" aria-labelledby="boxh"></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="application/json" id="cfg">%%CONFIG%%</script>
+<script>
+{
+const C=JSON.parse(document.getElementById('cfg').textContent),$=i=>document.getElementById(i);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const TABS=[['overview','Overview'],['trips','Trips']];
+const now=new Date(),thisYear=String(now.getFullYear());
+let S={tab:'overview',year:thisYear,who:'',q:'',empty:false,sort:['Depart date',1],open:null},M=new Map,db=null,write=true,got=false,note='Loading the figures…';
+try{S.year=localStorage.getItem('owners-year')||S.year}catch{}
+
+/* figures */
+const amt=v=>{const n=parseFloat(String(v??'').replace(/[^\d.-]/g,''));return isNaN(n)?0:n};
+const cash=n=>C.symbol+Math.round(n).toLocaleString('en-US');
+const blank=v=>v===''||v==null;
+const say=s=>/^\d{4}-\d\d-\d\d$/.test(s||'')?new Date(s+'T00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}):s||'No dates yet';
+const rows=()=>[...M.entries()].map(([id,d])=>({...d,$:id}));
+const isBooked=t=>C.booked.includes(t.Phase),isPlanned=t=>C.planning.includes(t.Phase);
+const yearOf=t=>String(t['Depart date']||'').slice(0,4);
+const inYear=t=>S.year==='none'?!yearOf(t):yearOf(t)===S.year;
+const missing=t=>isBooked(t)?blank(t['Trip total']):isPlanned(t)?blank(t.Budget):false;
+const sums=r=>r.reduce((s,t)=>({n:s.n+1,sales:s.sales+amt(t['Trip total']),due:s.due+amt(t['Commission expected']),got:s.got+amt(t['Commission received']),fee:s.fee+amt(t.Fee),none:s.none+(blank(t['Trip total'])?1:0)}),{n:0,sales:0,due:0,got:0,fee:0,none:0});
+const years=()=>[...new Set([thisYear,...rows().map(yearOf).filter(Boolean),S.year].filter(y=>y!=='none'))].sort();
+
+/* the two views */
+const line=(name,s,top,go)=>`<tr${go===undefined?' class="all"':''}><td>${go?`<button class="lk" data-who="${esc(go)}">${esc(name)}</button>`:esc(name)}</td><td class="n" data-l="Trips">${s.n}</td><td class="n" data-l="Sales">${s.sales?cash(s.sales):''}${top&&s.sales?`<i class="m" style="width:${Math.max(2,s.sales/top*100)}%"></i>`:''}${s.none?`<small>${s.none} with no amount</small>`:''}</td><td class="n" data-l="Commission expected">${s.due?cash(s.due):''}</td><td class="n" data-l="Commission received">${s.got?cash(s.got):''}</td></tr>`;
+const grid=(first,body)=>`<div class="wide"><table class="stack"><thead><tr><th><span>${first}</span></th><th class="n"><span>Trips</span></th><th class="n"><span>Sales</span></th><th class="n"><span>Commission expected</span></th><th class="n"><span>Received</span></th></tr></thead><tbody>${body}</tbody></table></div>`;
+const V={
+ overview(){
+  if(!M.size)return'<div class="none"><h2>No figures yet</h2><p>Ask your assistant to “update the sales page”. It copies the trips from the tracker, then looks up each amount in your email.</p></div>';
+  const all=rows().filter(inYear),b=all.filter(isBooked);
+  if(!b.length)return`<div class="none"><h2>No booked trips ${S.year==='none'?'without dates':'leave in '+esc(S.year)}</h2><p>Choose another year above.</p></div>`;
+  const by=k=>{const m=new Map;for(const t of b){const x=k(t);m.set(x,[...(m.get(x)||[]),t])}return m};
+  const months=by(t=>String(t['Depart date']||'').slice(5,7)),people=by(t=>t.Advisor||'');
+  const mt=Math.max(...[...months.values()].map(r=>sums(r).sales)),pt=Math.max(...[...people.values()].map(r=>sums(r).sales));
+  const mname=m=>m?new Date(`2000-${m}-01T00:00Z`).toLocaleDateString('en-US',{month:'long',timeZone:'UTC'}):'No date';
+  return`<div class="pair"><section><h2 class="g">By month<small>when the trip leaves</small></h2>${grid('Month',[...months].sort().map(([m,r])=>line(mname(m),sums(r),mt,'')).join('')+line('Year',sums(b)))}</section>`
+   +`<section><h2 class="g">By advisor<small>who leads the trip</small></h2>${grid('Advisor',[...people].sort((a,c)=>sums(c[1]).sales-sums(a[1]).sales).map(([p,r])=>line(p||'No advisor',sums(r),pt,p||' ')).join('')+line('Everyone',sums(b)))}</section></div>`
+   +'<p class="why">Sales are the trip totals of booked trips, by the month they leave. Trips still being planned aren’t counted: their budgets are in the band above. Only people you share this page with can open it.</p>'},
+ trips(){
+  let r=rows().filter(t=>inYear(t)&&(!S.who||(t.Advisor||' ')===S.who)&&(!S.empty||missing(t))&&(!S.q||[t.Trip,t.Advisor,t.Notes].some(x=>String(x||'').toLowerCase().includes(S.q.toLowerCase()))));
+  if(!r.length)return`<div class="none"><h2>${S.empty?'Every trip has an amount':'Nothing matches'}</h2><p>${S.empty?'Nothing left to look up for this year.':'Try another year, name or advisor.'}</p></div>`;
+  const[c,dir]=S.sort,money=C.columns.find(x=>x[0]===c)?.[1]==='money';
+  r.sort((a,b)=>{const x=a[c],y=b[c];if(blank(x))return blank(y)?0:1;if(blank(y))return-1;return(money?amt(x)-amt(y):String(x).localeCompare(String(y)))*dir});
+  const cols=[['Trip','Trip'],['Leaves','Depart date'],['Advisor','Advisor'],['Budget','Budget',1],['Total','Trip total',1],['Commission','Commission expected',1],['Received','Commission received',1]];
+  return`<div class="wide"><table class="stack"><thead><tr>${cols.map(([h,k,n])=>`<th class="${n?'n':''}"${c===k?` aria-sort="${dir>0?'ascending':'descending'}"`:''}><button data-sort="${k}">${h}${c===k?(dir>0?' ↑':' ↓'):''}</button></th>`).join('')}</tr></thead><tbody>${r.map(t=>`<tr class="go" data-open="${esc(t.$)}"><td><button class="lk" data-open="${esc(t.$)}">${esc(t.Trip||t['Trip ID'])}</button><small>${esc(t.Phase)}</small></td><td data-l="Leaves">${esc(say(t['Depart date']))}</td><td data-l="Advisor">${esc(t.Advisor||'No advisor')}</td>${['Budget','Trip total','Commission expected','Commission received'].map(k=>`<td class="n" data-l="${k}">${blank(t[k])?(missing(t)&&k===(isBooked(t)?'Trip total':'Budget')?'<span class="late">Missing</span>':''):esc(cash(amt(t[k])))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}};
+
+/* one trip */
+const NAME={'Trip total':'Trip total (what the client pays)',Budget:'Budget (what they want to spend)',Fee:'Planning fee',Source:'Where the amounts came from'};
+const box=$('box'),MONEY=C.columns.map(x=>x[0]).filter(c=>!['Trip ID','Trip','Advisor','Phase','Depart date','Return date'].includes(c));
+let boxed='';
+const panel=()=>{
+ if(!S.open){if(box.open)box.close();boxed='';return}
+ const t=M.get(S.open);if(!t)return;
+ if(boxed!==S.open){
+  boxed=S.open;
+  box.innerHTML=`<div class="top"><div><h2 id="boxh"></h2><p id="boxs"></p></div><button class="x" data-shut aria-label="Close">×</button></div><div class="sec"><div class="f">${MONEY.map((c,i)=>{const w=c==='Notes'||c==='Source',dis=write===false?'disabled':'';return`<div class="${w?'wd':''}"><label for="f${i}">${esc(NAME[c]||c)}</label>${c==='Notes'?`<textarea id="f${i}" data-c="${c}" ${dis}></textarea>`:`<input id="f${i}" data-c="${c}" ${w?'':'inputmode="decimal"'} ${dis}>`}</div>`}).join('')}</div></div><div class="end"><span>The name, dates, step and advisor come from the tracker.</span></div>`;
+  box.append($('toast'));if(!box.open)box.showModal();box.scrollTop=0;box.querySelector('[data-shut]').focus();
+ }
+ $('boxh').textContent=t.Trip||t['Trip ID'];$('boxs').textContent=[say(t['Depart date']),t.Advisor||'No advisor',t.Phase].filter(Boolean).join(', ');
+ for(const e of box.querySelectorAll('[data-c]'))if(e!==document.activeElement&&e.value!==String(t[e.dataset.c]??''))e.value=t[e.dataset.c]??'';
+};
+const shut=()=>{S.open=null;boxed='';if(box.open)box.close();draw()};
+const toast=(m,undo)=>{const e=$('toast');clearTimeout(toast.t);e.innerHTML=`<span>${esc(m)}</span>${undo?'<button>Undo</button>':''}`;e.hidden=false;if(undo)e.lastChild.onclick=()=>{e.hidden=true;undo()};toast.t=setTimeout(()=>e.hidden=true,undo?8000:4500);(box.open?box:document.body).append(e)};
+const put=(id,ch)=>{const old=M.get(id)||{},was=Object.fromEntries(Object.keys(ch).map(k=>[k,old[k]??'']));if(Object.keys(ch).every(k=>String(was[k])===String(ch[k])))return;
+ const ref=db.collection('money').doc(id),fail=()=>toast('That didn’t save. Check your connection and try again.');
+ return ref.update(ch).then(()=>toast('Saved',()=>ref.update(was).then(()=>toast('Put back')).catch(fail))).catch(fail)};
+
+/* drawing */
+const html=(e,h)=>{if(e._h!==h)e.innerHTML=e._h=h};
+const draw=()=>{
+ const all=rows().filter(inYear),b=all.filter(isBooked),s=sums(b),plan=all.filter(isPlanned).reduce((n,t)=>n+amt(t.Budget),0),none=all.filter(missing).length;
+ html($('nav'),TABS.map(([k,n])=>`<a href="#${k}" ${S.tab===k?'aria-current="page"':''}>${n}</a>`).join(''));
+ const y=S.year==='none'?'with no date':'leaving in '+S.year;
+ html($('sum').firstChild,[[cash(s.sales),`sales, ${s.n} booked trip${s.n===1?'':'s'} ${y}`],[cash(s.due),'commission expected'],[cash(s.got),'commission received'],[cash(plan),'in budgets still being planned'],[none,`trip${none===1?'':'s'} with no amount yet`,'empty']].map(([n,l,go])=>`<button ${go?'data-go':'tabindex="-1"'} ${go?`aria-pressed="${S.empty&&S.tab==='trips'}"`:''}><b>${got?esc(n):'·'}</b><span>${esc(l)}</span></button>`).join(''));
+ const key=S.tab+years()+rows().some(t=>!yearOf(t));
+ if($('bar')._k!==key){$('bar')._k=key;$('bar').innerHTML=`<h1>${TABS.find(x=>x[0]===S.tab)[1]}</h1>${S.tab==='trips'?`<input type="search" id="q" placeholder="Search" aria-label="Search"><select id="who" aria-label="Whose">${['',...C.everyone,' '].map(p=>`<option value="${esc(p)}">${p===' '?'No advisor':p?esc(p):'Everyone'}</option>`).join('')}</select>`:''}<select id="year" class="yr" aria-label="Year">${years().map(v=>`<option>${esc(v)}</option>`).join('')}${rows().some(t=>!yearOf(t))?'<option value="none">No dates yet</option>':''}</select>`}
+ for(const[i,v]of[['q',S.q],['who',S.who],['year',S.year]]){const e=$(i);if(e&&e!==document.activeElement&&e.value!==v)e.value=v}
+ html($('on'),[note&&got?esc(note):'',S.empty&&S.tab==='trips'?'Trips with no amount yet <button class="lk" data-clear>Show all</button>':''].filter(Boolean).join(' '));
+ html($('out'),got?V[S.tab]():`<p>${esc(note)}</p>`);
+ panel()};
+
+/* doing */
+document.addEventListener('click',e=>{const a=e.target.closest('[data-open],[data-shut],[data-sort],[data-who],[data-go],[data-clear]');
+ if(!a){if(e.target===box&&e.clientX<box.getBoundingClientRect().left)shut();return}
+ const d=a.dataset;
+ if('shut'in d)return shut();
+ if(d.open){S.open=d.open;return draw()}
+ if(d.sort)S.sort=S.sort[0]===d.sort?[d.sort,-S.sort[1]]:[d.sort,1];
+ if('clear'in d)S.empty=false;
+ if('go'in d){S.empty=!(S.empty&&S.tab==='trips');S.who='';if(S.tab!=='trips'){location.hash='trips';return}}
+ if(d.who){S.who=d.who;S.empty=false;location.hash='trips';return}
+ draw()});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;draw()}});
+document.addEventListener('change',e=>{const x=e.target;
+ if(x.id==='who'){S.who=x.value;return draw()}
+ if(x.id==='year'){S.year=x.value;try{localStorage.setItem('owners-year',S.year)}catch{}return draw()}
+ if(x.dataset.c&&S.open){const c=x.dataset.c,v=x.value.trim(),money=C.columns.find(k=>k[0]===c)[1]==='money';if(money&&v&&!/\d/.test(v)){x.value=M.get(S.open)?.[c]??'';return toast('Type an amount, like 18750')}put(S.open,{[c]:money&&v?amt(v):v})}});
+box.addEventListener('close',()=>{document.body.append($('toast'));if(S.open){S.open=null;boxed='';draw()}});
+const route=()=>{const h=location.hash.slice(1);S.tab=TABS.some(t=>t[0]===h)?h:'overview';draw()};addEventListener('hashchange',route);
+
+/* start */
+const start=async was=>{
+ if(was?.S)S={...S,...was.S};
+ route();
+ db=await window.claude?.use?.('db')||null;const user=await window.claude?.use?.('user')||null;
+ if(!db){note='This page can’t be opened here. Open its link while signed in to Claude.';return draw()}
+ write=await user?.can?.('data.write')??null;
+ if(write===false){note='You can’t see these figures. Ask the owner of this page to share it with you.';return draw()}
+ db.collection('money').onSnapshot(s=>{M=new Map(s.docs.map(d=>[d.id,d.data()]));if(!s.metadata.fromCache||s.docs.length)got=true;note='';draw()},()=>{note='The connection was lost. Close this page and open it again.';draw()})};
+window.claude?.hot?.snapshot?.(()=>({S}));
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

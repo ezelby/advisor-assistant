@@ -1,0 +1,36 @@
+{
+  "trip_id": "example-kyoto",
+  "title": "Kyoto & the Inland Sea",
+  "subtitle": "A made-up trip",
+  "travelers": ["Robin", "Sam"],
+  "start": "2027-02-20", "end": "2027-02-23",
+  "timezone": "Asia/Tokyo", "home_timezone": "America/Chicago",
+  "updated": "2027-02-08",
+  "changes": [{"date": "2027-02-08", "text": "Your Monday museum visit now starts at 3:00pm (was 2:00pm)."}],
+  "advisor": {"name": "[Your advisor]", "title": "Founder", "email": "advisor@example.com", "phone": "+1 555 0101"},
+  "welcome": ["Hello Robin and Sam,", "Everything is booked and nothing is rushed. This page has your days, your tables and the numbers to call, and it works without a signal once you've opened it."],
+  "signoff": "All the best",
+  "days": [
+    {"date": "2027-02-20", "title": "Overnight to Osaka", "base": "In flight", "items": [
+      {"type": "flight", "time": "5:40pm", "title": "Chicago to Osaka", "provider": "Example Air", "flight": {"number": "EX 204", "from": "ORD", "to": "KIX", "depart": "5:40pm", "arrive": "2:35pm +1", "terminal": "Terminal 5", "seats": "12A, 12B", "record_locator": "EXAMPLE"}, "url": "https://example.com/checkin"}]},
+    {"date": "2027-02-21", "title": "Lanterns after dinner", "base": "Kyoto", "items": [
+      {"type": "transfer", "time": "3:45pm", "title": "Driver to your hotel", "provider": "EXAMPLE Drivers", "details": "Meet inside arrivals. Your driver will hold a sign with your name.", "confirmation": "EXAMPLE-1", "phone": "+81 555 0140"},
+      {"type": "hotel", "time": "5:15pm", "title": "Check in at EXAMPLE House", "address": "1 EXAMPLE Street, Kyoto", "confirmation": "EXAMPLE-2", "phone": "+81 555 0111"},
+      {"type": "dining", "time": "7:30pm", "title": "Dinner at EXAMPLE Counter", "details": "Counter seats, so you can watch the grill. Tell them about allergies when you sit down.", "address": "3 EXAMPLE Lane, Kyoto", "confirmation": "EXAMPLE, 2 people"}]},
+    {"date": "2027-02-22", "title": "South to the islands", "base": "Naoshima", "items": [
+      {"type": "rail", "time": "9:39am", "end_time": "12:50pm", "title": "Train to Okayama, then the ferry", "provider": "First class, coach 1", "confirmation": "EXAMPLE-3"},
+      {"type": "tour", "time": "3:00pm", "end_time": "5:00pm", "title": "Museum visit with timed entry", "details": "Photography isn't allowed inside. The café closes at 5:00pm.", "changed": true, "confirmation": "EXAMPLE-4"}]},
+    {"date": "2027-02-23", "title": "Home by way of Osaka", "base": "Travel day", "items": [
+      {"type": "transfer", "time": "8:00am", "title": "Driver to the airport", "provider": "EXAMPLE Drivers", "phone": "+81 555 0140"},
+      {"type": "flight", "time": "12:10pm", "title": "Osaka to Chicago", "provider": "Example Air", "flight": {"number": "EX 1911", "from": "KIX", "to": "ORD", "depart": "12:10pm", "arrive": "7:55pm", "record_locator": "EXAMPLE"}}]}
+  ],
+  "stays": [
+    {"name": "EXAMPLE House", "city": "Kyoto", "check_in": "2027-02-21", "check_out": "2027-02-22", "check_in_time": "3:00pm", "check_out_time": "noon", "room": "Courtyard Room", "confirmation": "EXAMPLE-2", "address": "1 EXAMPLE Street, Kyoto", "phone": "+81 555 0111", "booked_via": "EXAMPLE Program", "perks": ["Breakfast daily", "Upgrade on arrival, if available", "$100 hotel credit"]},
+    {"name": "EXAMPLE Inn", "city": "Naoshima", "check_in": "2027-02-22", "check_out": "2027-02-23", "room": "Garden Room", "confirmation": "EXAMPLE-5", "address": "4 EXAMPLE Road, Naoshima", "phone": "+81 555 0122", "perks": ["Tea on arrival"]}],
+  "contacts": [
+    {"group": "Your advisor", "name": "[Your advisor]", "role": "[Your agency]", "phone": "+1 555 0101", "email": "advisor@example.com"},
+    {"group": "On the ground", "name": "EXAMPLE Drivers", "role": "All transfers", "phone": "+81 555 0140", "whatsapp": "+815550140"},
+    {"group": "Emergency", "name": "Ambulance and fire in Japan", "phone": "119"}],
+  "documents": [{"title": "Entry rules for Japan", "url": "https://www.mofa.go.jp/j_info/visit/visa/", "note": "Check on the official site before you go."}],
+  "good_to_know": [["Tipping", "Not expected, and often politely refused."], ["Weather", "Cold and clear. Around 45°F by day."]]
+}

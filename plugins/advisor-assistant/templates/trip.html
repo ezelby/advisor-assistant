@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="__THEME__">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Trip">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+__FONTS__
+<style>
+:root{__LIGHT__;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){__DARK__;color-scheme:dark}}
+:root[data-theme="dark"]{__DARK__;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--body);font:400 16px/1.6 var(--sans);
+  padding:0 16px calc(84px + env(safe-area-inset-bottom))}
+a{color:var(--primary-deep)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--primary-deep);outline-offset:2px}
+.wrap{max-width:620px;margin:0 auto}
+header.top{padding:calc(18px + env(safe-area-inset-top)) 0 18px;display:grid;gap:14px;
+  border-bottom:2px solid var(--primary)}
+img.logo{max-width:180px;max-height:64px;width:auto;height:auto;display:block}
+.wordmark{font:600 20px/1.2 var(--heading);color:var(--ink)}
+/* agency logos are made for light backgrounds, so in dark mode they sit on a light plate */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) img.logo{background:#fff;padding:8px 10px;border-radius:6px;max-width:200px;max-height:80px}}
+:root[data-theme="dark"] img.logo{background:#fff;padding:8px 10px;border-radius:6px;max-width:200px;max-height:80px}
+.eyebrow{font:500 14px var(--sans);color:var(--primary-deep)}
+h1{font:400 38px/1.05 var(--heading);margin:0;color:var(--ink);text-wrap:balance}
+h1 em{font-style:italic;color:var(--primary-deep)}
+.meta{font:400 13px/1.5 var(--sans);color:var(--muted)}
+h2{font:400 28px/1.15 var(--heading);margin:28px 0 12px;color:var(--ink)}
+h3{font:400 22px/1.2 var(--heading);margin:0;color:var(--ink)}
+.label{font:500 13px var(--sans);color:var(--primary-deep)}
+.small{font:400 13px/1.5 var(--sans);color:var(--muted)}
+.card{background:var(--paper);border-radius:var(--radius);padding:18px;display:grid;gap:10px}
+.status{margin-top:18px}
+.status .big{font:400 30px/1.15 var(--heading);color:var(--ink)}
+.banner{background:var(--alert-wash);border-radius:var(--radius);padding:14px 16px;display:grid;gap:6px;margin-top:14px}
+.banner .label{color:var(--alert)}
+.banner p{margin:0;font-size:15.5px}
+.letter p{margin:0 0 12px;font-size:16.5px}
+.sig{font-style:italic;font-size:21px;color:var(--ink)}
+
+/* day strip */
+.strip{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  margin:0 -16px;padding-left:16px;padding-right:16px;scroll-padding-inline:16px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:0 0 auto;scroll-snap-align:start;border:1px solid var(--rule);border-radius:var(--radius);background:var(--ground);padding:8px 12px;
+  display:grid;gap:0;text-align:center;cursor:pointer;min-width:58px}
+.strip button b{font:400 22px/1.1 var(--heading);color:var(--ink)}
+.strip button span{font:500 12px var(--sans);color:var(--muted)}
+.strip button[aria-current="date"]{border-color:var(--primary);box-shadow:inset 0 -3px 0 var(--primary)}
+.strip button.today span{color:var(--primary-deep)}
+
+.day{padding:22px 0 6px;border-top:1px solid var(--rule);scroll-margin-top:12px}
+.dayhead{display:grid;gap:2px;margin-bottom:12px}
+.dayhead .when{font:500 13.5px var(--sans);color:var(--muted)}
+.dayhead .when.is-today{color:var(--primary-deep)}
+.items{list-style:none;margin:0;padding:0;display:grid}
+.item{display:grid;grid-template-columns:64px 1fr;gap:0 12px;padding:12px 0;border-top:1px dashed var(--rule)}
+.item:first-child{border-top:0}
+.t{font:500 13px/1.4 var(--sans);color:var(--primary-deep);padding-top:4px}
+.t svg{display:block;width:20px;height:20px;margin-top:6px;stroke:var(--primary);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ib{display:grid;gap:6px;min-width:0}
+.ib .prov{font:400 12.5px var(--sans);color:var(--muted)}
+.ib p{margin:0;font-size:15.5px}
+.changed{font:500 12.5px var(--sans);color:var(--alert);background:var(--alert-wash);padding:2px 6px;justify-self:start}
+.flight{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;background:var(--paper);border-radius:var(--radius);padding:12px}
+.flight .ap{font:400 28px/1 var(--heading);color:var(--ink)}
+.flight .tm{font:400 12px var(--sans);color:var(--muted)}
+.flight .mid{font:500 13px var(--sans);color:var(--primary-deep);text-align:center}
+.flight>div:last-child{text-align:right}
+.facts{display:flex;flex-wrap:wrap;gap:4px 14px;font:400 12.5px var(--sans);color:var(--muted)}
+.facts b{color:var(--ink);font-weight:500}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.acts a,.acts button{font:500 13.5px var(--sans);text-decoration:none;color:var(--primary-deep);
+  border:1px solid var(--primary-light);border-radius:var(--radius);background:transparent;padding:8px 12px;min-height:44px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.acts .conf{color:var(--ink)}
+.note-box{display:grid;gap:6px}
+.note-box textarea{width:100%;min-height:70px;font:400 16px/1.4 var(--sans);color:var(--ink);background:var(--ground);border:1px solid var(--rule);padding:8px}
+.mynote{background:var(--wash);padding:8px 10px;font-size:16px;white-space:pre-wrap}
+
+.stay{padding:18px 0;border-top:3px solid var(--primary-light);display:grid;gap:8px}
+.perks{margin:0;padding-left:18px;font-size:15px}
+.contacts{display:grid;gap:0}
+.contact{padding:14px 0;border-top:1px solid var(--rule);display:grid;gap:4px}
+.doc{padding:12px 0;border-top:1px solid var(--rule);display:grid;gap:2px}
+.gtk{display:grid;gap:12px}
+.gtk div{display:grid;gap:2px}
+.gtk p{margin:0;font-size:15.5px}
+footer{margin-top:36px;padding-top:24px;text-align:center;display:grid;gap:10px;justify-items:center;
+  border-top:2px solid var(--primary)}
+footer .close{font:italic 400 22px/1.3 var(--heading);color:var(--ink);max-width:28ch}
+
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--ground);border-top:1px solid var(--rule);
+  display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.tabs button{border:0;background:transparent;padding:10px 0 9px;display:grid;justify-items:center;gap:3px;cursor:pointer;
+  font:500 12px var(--sans);color:var(--muted);min-height:56px}
+nav.tabs svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button[aria-selected="true"]{color:var(--primary-deep)}
+section[hidden]{display:none}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--ground);
+  font:500 12px var(--sans);padding:8px 14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:6}
+.toast.on{opacity:1}
+
+/* passcode gate */
+.gate{min-height:80vh;display:grid;align-content:center;gap:16px;max-width:360px;margin:0 auto;text-align:center;justify-items:center}
+.gate h1{font-size:34px}
+.gate input[type=password],.gate input[type=text]{width:100%;font:400 20px var(--sans);text-align:center;border-radius:var(--radius);padding:12px;border:1px solid var(--primary-light);background:var(--ground);color:var(--ink)}
+.gate .btn{font:500 16px var(--sans);color:var(--on-button);background:var(--button);border:0;border-radius:var(--radius);padding:14px 28px;cursor:pointer;width:100%}
+.gate .err{color:var(--alert);font:400 14.5px var(--sans);min-height:1.4em}
+.gate label.rem{font:400 14.5px var(--sans);color:var(--muted);display:flex;gap:8px;align-items:center}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+__DATA__
+<script>
+(function(){
+"use strict";
+var B=__BRAND__,LOGO=B.logo;
+var app=document.getElementById("app");
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function store(){try{return window.localStorage}catch(e){return null}}
+function sget(k){try{var s=store();return s?s.getItem(k):null}catch(e){return null}}
+function sset(k,v){try{var s=store();if(s){v==null?s.removeItem(k):s.setItem(k,v)}}catch(e){}}
+
+var I={
+ flight:'<path d="M3 12.5 21 5l-6.5 16-3-7.5z"/><path d="m11.5 13.5 3-3"/>',
+ transfer:'<path d="M3 15l2.2-5.5A2 2 0 0 1 7 8h10a2 2 0 0 1 1.8 1.5L21 15v3H3z"/><path d="M7 18v2M17 18v2M3 15h18"/>',
+ car:'<path d="M3 15l2.2-5.5A2 2 0 0 1 7 8h10a2 2 0 0 1 1.8 1.5L21 15v3H3z"/><path d="M7 18v2M17 18v2M3 15h18"/>',
+ rail:'<rect x="6" y="3" width="12" height="13" rx="2"/><path d="M6 10h12M9 20l-2 2M15 20l2 2M9 13h.01M15 13h.01"/>',
+ hotel:'<path d="M3 19V7M3 14h18v5M21 14a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="11" r="1.5"/>',
+ tour:'<path d="M5 21V4h11l-2 4 2 4H5"/>',
+ dining:'<path d="M7 3v18M5 3v5a2 2 0 0 0 4 0V3M17 21V3c-2 0-3.5 2.5-3.5 7H17"/>',
+ note:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ cruise:'<path d="M3 17c2 2 4 2 6 0s4-2 6 0 4 2 6 0M5 14l1-5h12l1 5M9 9V5h6v4"/>'
+};
+function icon(t){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(I[t]||I.note)+'</svg>'}
+var NAV=[["today","Today",'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],
+ ["days","Days",'<rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/>'],
+ ["stays","Stays",I.hotel],
+ ["contacts","Contacts",'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1"/>'],
+ ["info","Info",'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>']];
+
+/* ---------- dates ---------- */
+function todayIn(tz){
+  var q=new URLSearchParams(location.search).get("today");
+  if(q&&/^\d{4}-\d{2}-\d{2}$/.test(q))return q;
+  try{return new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}
+  catch(e){return new Date().toISOString().slice(0,10)}
+}
+function d0(s){var p=s.split("-");return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]))}
+function fmt(s,o){return d0(s).toLocaleDateString("en-US",Object.assign({timeZone:"UTC"},o))}
+function long(s){return fmt(s,{weekday:"long",month:"long",day:"numeric"})}
+function daysBetween(a,b){return Math.round((d0(b)-d0(a))/864e5)}
+function safeUrl(u){return /^(https?:|mailto:|tel:)/i.test(String(u||""))?u:"#"}
+function telHref(p){return "tel:"+String(p).replace(/[^\d+]/g,"")}
+function mapHref(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)}
+
+/* ---------- render ---------- */
+function render(T){
+  var today=todayIn(T.timezone), tripDay=T.days.findIndex(function(d){return d.date===today});
+  var phase=today<T.start?"before":today>T.end?"after":"during";
+  var noteKey=function(d,i){return "aa-note:"+T.trip_id+":"+d+":"+i};
+
+  function itemHTML(it,date,i){
+    var h='<li class="item"><div class="t">'+esc(it.time||"")+icon(it.type)+'</div><div class="ib">';
+    if(it.changed)h+='<span class="changed">Updated</span>';
+    h+='<h3>'+esc(it.title)+'</h3>';
+    if(it.provider)h+='<div class="prov">'+esc(it.provider)+(it.end_time?" · until "+esc(it.end_time):"")+'</div>';
+    else if(it.end_time)h+='<div class="prov">Until '+esc(it.end_time)+'</div>';
+    var f=it.flight;
+    if(f){
+      h+='<div class="flight"><div><div class="ap">'+esc(f.from)+'</div><div class="tm">'+esc(f.depart||"")+'</div></div>'+
+         '<div class="mid">'+esc(f.number||"")+'<br>&#8594;</div>'+
+         '<div><div class="ap">'+esc(f.to)+'</div><div class="tm">'+esc(f.arrive||"")+'</div></div></div>';
+      var fx=[];if(f.terminal)fx.push("<span>"+esc(f.terminal)+"</span>");if(f.seats)fx.push("<span>"+esc(f.seats)+"</span>");
+      if(f.record_locator)fx.push("<span>Airline record <b>"+esc(f.record_locator)+"</b></span>");
+      if(fx.length)h+='<div class="facts">'+fx.join("")+'</div>';
+    }
+    if(it.details)h+='<p>'+esc(it.details)+'</p>';
+    if(it.address)h+='<div class="small">'+esc(it.address)+'</div>';
+    var a=[];
+    if(it.confirmation)a.push('<button type="button" class="conf" data-copy="'+esc(it.confirmation)+'">Conf. '+esc(it.confirmation)+'</button>');
+    if(f&&f.record_locator&&!it.confirmation)a.push('<button type="button" class="conf" data-copy="'+esc(f.record_locator)+'">Copy record</button>');
+    if(it.address||it.map_query)a.push('<a href="'+mapHref(it.map_query||it.address)+'" target="_blank" rel="noopener">Map</a>');
+    if(it.phone)a.push('<a href="'+telHref(it.phone)+'">Call</a>');
+    if(it.url)a.push('<a href="'+esc(safeUrl(it.url))+'" target="_blank" rel="noopener">'+(it.type==="flight"?"Check in":"Website")+'</a>');
+    a.push('<button type="button" data-note="'+esc(noteKey(date,i))+'">'+(sget(noteKey(date,i))?"Edit note":"Add note")+'</button>');
+    h+='<div class="acts">'+a.join("")+'</div>';
+    var n=sget(noteKey(date,i));
+    h+='<div class="note-slot" data-slot="'+esc(noteKey(date,i))+'">'+(n?'<div class="mynote">'+esc(n)+'</div>':'')+'</div>';
+    return h+'</div></li>';
+  }
+  function dayHTML(d,idx){
+    var isT=d.date===today;
+    return '<article class="day" id="d-'+d.date+'"><div class="dayhead"><span class="when'+(isT?" is-today":"")+'">'+
+      (isT?"Today · ":"")+"Day "+(idx+1)+" · "+esc(long(d.date))+'</span><h2 style="margin:0">'+esc(d.title||"")+'</h2>'+
+      (d.base?'<span class="small">'+esc(d.base)+'</span>':'')+'</div><ul class="items">'+
+      (d.items||[]).map(function(it,i){return itemHTML(it,d.date,i)}).join("")+'</ul></article>';
+  }
+
+  var hdr='<header class="top">'+LOGO+
+    (T.subtitle?'<span class="eyebrow">'+esc(T.subtitle)+'</span>':'')+
+    '<h1>'+esc(T.title)+'</h1><div class="meta">'+esc(fmt(T.start,{month:"short",day:"numeric"}))+' – '+
+    esc(fmt(T.end,{month:"short",day:"numeric",year:"numeric"}))+(T.travelers?' · '+esc(T.travelers.join(", ")):"")+'</div></header>';
+
+  var changes=(T.changes||[]).slice().sort(function(a,b){return a.date<b.date?1:-1});
+  var recent=changes.filter(function(c){return daysBetween(c.date,today)<=14&&daysBetween(c.date,today)>=0});
+  var seenKey="aa-seen:"+T.trip_id, seen=sget(seenKey)||"";
+  var unseen=recent.filter(function(c){return c.date>seen});
+  var banner=unseen.length?'<div class="banner" role="status"><span class="label">What\'s new</span>'+
+    unseen.map(function(c){return '<p>'+esc(c.text)+'</p>'}).join("")+'</div>':"";
+
+  /* Today */
+  var tv=banner;
+  if(phase==="before"){
+    var n=daysBetween(today,T.start);
+    tv+='<div class="card status"><span class="label">Your trip begins</span><div class="big">'+(n===1?"Tomorrow":"In "+n+" days")+'</div>'+
+      '<span class="small">'+esc(long(T.start))+'</span></div>';
+    if(T.welcome)tv+='<div class="letter" style="margin-top:22px">'+T.welcome.map(function(p){return '<p>'+esc(p)+'</p>'}).join("")+
+      (T.signoff?'<p class="sig">'+esc(T.signoff)+'</p>':'')+'</div>';
+    tv+='<h2>Before you go</h2>'+(T.documents||[]).map(function(d){return '<div class="doc"><a href="'+esc(safeUrl(d.url))+'" target="_blank" rel="noopener">'+esc(d.title)+'</a>'+(d.note?'<span class="small">'+esc(d.note)+'</span>':'')+'</div>'}).join("");
+    tv+='<h2>First up</h2>'+dayHTML(T.days[0],0);
+  }else if(phase==="during"){
+    if(tripDay>=0){tv+=dayHTML(T.days[tripDay],tripDay);
+      if(T.days[tripDay+1])tv+='<h2>Tomorrow</h2>'+dayHTML(T.days[tripDay+1],tripDay+1);}
+    else tv+='<div class="card status"><div class="big">A day at leisure</div></div>';
+  }else{
+    tv+='<div class="card status"><span class="label">Welcome home</span><div class="big">We hope it was wonderful.</div>'+
+      '<span class="small">We\'d love to hear how everything went.'+(B.handle?' Tag your photos '+esc(B.handle)+'.':'')+'</span>'+
+      (T.advisor&&T.advisor.email?'<div class="acts"><a href="mailto:'+esc(T.advisor.email)+'?subject='+encodeURIComponent("Our trip: "+T.title)+'">Share feedback</a></div>':'')+'</div>';
+  }
+
+  /* Days */
+  var strip='<div class="strip" role="list">'+T.days.map(function(d){
+    return '<button type="button" role="listitem" data-jump="'+d.date+'"'+(d.date===today?' aria-current="date" class="today"':'')+'><span>'+
+      esc(fmt(d.date,{weekday:"short"}))+'</span><b>'+esc(fmt(d.date,{day:"numeric"}))+'</b><span>'+esc(fmt(d.date,{month:"short"}))+'</span></button>'}).join("")+'</div>';
+  var dv=strip+T.days.map(dayHTML).join("");
+
+  /* Stays */
+  var sv='<h2>Where you\'re staying</h2>'+(T.stays||[]).map(function(s){
+    var nights=daysBetween(s.check_in,s.check_out);
+    return '<div class="stay"><span class="label">'+esc(s.city||"")+' · '+nights+' night'+(nights===1?"":"s")+'</span><h3>'+esc(s.name)+'</h3>'+
+      '<div class="facts"><span>In <b>'+esc(fmt(s.check_in,{weekday:"short",month:"short",day:"numeric"}))+'</b>'+(s.check_in_time?" "+esc(s.check_in_time):"")+'</span>'+
+      '<span>Out <b>'+esc(fmt(s.check_out,{weekday:"short",month:"short",day:"numeric"}))+'</b>'+(s.check_out_time?" "+esc(s.check_out_time):"")+'</span></div>'+
+      (s.room?'<div class="small">'+esc(s.room)+'</div>':'')+
+      (s.note?'<p style="margin:0">'+esc(s.note)+'</p>':'')+
+      (s.perks&&s.perks.length?'<div><span class="label">'+(s.booked_via?"Your "+esc(s.booked_via)+" amenities":"Your amenities")+'</span><ul class="perks">'+s.perks.map(function(p){return '<li>'+esc(p)+'</li>'}).join("")+'</ul></div>':'')+
+      (s.address?'<div class="small">'+esc(s.address)+'</div>':'')+
+      '<div class="acts">'+(s.confirmation?'<button type="button" class="conf" data-copy="'+esc(s.confirmation)+'">Conf. '+esc(s.confirmation)+'</button>':'')+
+      (s.address?'<a href="'+mapHref(s.name+", "+s.address)+'" target="_blank" rel="noopener">Map</a>':'')+
+      (s.phone?'<a href="'+telHref(s.phone)+'">Call</a>':'')+'</div></div>'}).join("");
+
+  /* Contacts */
+  var groups=[];(T.contacts||[]).forEach(function(c){var g=groups.find(function(x){return x.n===c.group});if(!g){g={n:c.group||"Contacts",l:[]};groups.push(g)}g.l.push(c)});
+  var cv=groups.map(function(g){return '<h2>'+esc(g.n)+'</h2><div class="contacts">'+g.l.map(function(c){
+    return '<div class="contact"><h3>'+esc(c.name)+'</h3>'+(c.role?'<span class="small">'+esc(c.role)+'</span>':'')+(c.note?'<p style="margin:0;font-size:15px">'+esc(c.note)+'</p>':'')+
+      '<div class="acts">'+(c.phone?'<a href="'+telHref(c.phone)+'">Call '+esc(c.phone)+'</a>':'')+
+      (c.whatsapp?'<a href="https://wa.me/'+esc(String(c.whatsapp).replace(/\D/g,""))+'" target="_blank" rel="noopener">WhatsApp</a>':'')+
+      (c.email?'<a href="mailto:'+esc(c.email)+'">Email</a>':'')+'</div></div>'}).join("")+'</div>'}).join("");
+
+  /* Info */
+  var iv='';
+  if(changes.length)iv+='<h2>Recent updates</h2>'+changes.map(function(c){return '<div class="doc"><span class="small">'+esc(fmt(c.date,{month:"short",day:"numeric"}))+'</span><span>'+esc(c.text)+'</span></div>'}).join("");
+  if(T.documents&&T.documents.length)iv+='<h2>Documents &amp; links</h2>'+T.documents.map(function(d){return '<div class="doc"><a href="'+esc(safeUrl(d.url))+'" target="_blank" rel="noopener">'+esc(d.title)+'</a>'+(d.note?'<span class="small">'+esc(d.note)+'</span>':'')+'</div>'}).join("");
+  if(T.good_to_know&&T.good_to_know.length)iv+='<h2>Good to know</h2><div class="gtk">'+T.good_to_know.map(function(g){return '<div><span class="label">'+esc(g[0])+'</span><p>'+esc(g[1])+'</p></div>'}).join("")+'</div>';
+  iv+='<h2>Take it with you</h2><div class="acts"><button type="button" id="ics">Add to calendar</button></div>'+
+    '<p class="small">To keep this itinerary on your home screen: on iPhone tap Share, then "Add to Home Screen"; on Android tap the menu, then "Install app". It works offline once opened.</p>'+
+    '<p class="small">Last updated '+esc(fmt(T.updated||T.start,{month:"long",day:"numeric",year:"numeric"}))+'. Pull down or reopen to refresh when you have a connection.</p>';
+  iv+='<footer><p class="close">'+esc(T.closing||B.closing)+'</p><span class="small">'+esc(B.handle||B.name)+'</span></footer>';
+
+  var views={today:tv,days:dv,stays:sv,contacts:cv,info:iv};
+  var start=sget("aa-tab:"+T.trip_id)||"today";
+  app.innerHTML=hdr+NAV.map(function(n){return '<section id="v-'+n[0]+'" role="tabpanel" aria-label="'+n[1]+'"'+(n[0]===start?"":" hidden")+'>'+views[n[0]]+'</section>'}).join("")+
+    '<nav class="tabs" role="tablist">'+NAV.map(function(n){return '<button type="button" role="tab" data-tab="'+n[0]+'" aria-selected="'+(n[0]===start)+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+n[2]+'</svg>'+n[1]+'</button>'}).join("")+'</nav>'+
+    '<div class="toast" id="toast" aria-live="polite"></div>';
+  if(unseen.length)sset(seenKey,unseen[0].date);
+
+  function tab(name){NAV.forEach(function(n){document.getElementById("v-"+n[0]).hidden=n[0]!==name;
+    document.querySelector('[data-tab="'+n[0]+'"]').setAttribute("aria-selected",n[0]===name)});sset("aa-tab:"+T.trip_id,name);window.scrollTo(0,0)}
+  function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},1600)}
+
+  app.addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;
+    if(b.dataset.tab)tab(b.dataset.tab);
+    else if(b.dataset.jump){var el=document.querySelector("#v-days #d-"+b.dataset.jump);if(el)el.scrollIntoView({behavior:"smooth"})}
+    else if(b.dataset.copy){var v=b.dataset.copy;
+      (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){toast("Copied "+v)},function(){toast(v)})}
+    else if(b.dataset.note){
+      var k=b.dataset.note;
+      document.querySelectorAll('[data-slot="'+CSS.escape(k)+'"]').forEach(function(slot){
+        slot.innerHTML='<div class="note-box"><textarea aria-label="Your note">'+esc(sget(k)||"")+'</textarea><div class="acts"><button type="button" data-save="'+esc(k)+'">Save note</button></div><span class="small">Notes stay on this device only.</span></div>';
+        var ta=slot.querySelector("textarea");if(slot.offsetParent)ta.focus()})}
+    else if(b.dataset.save){var k2=b.dataset.save,ta2=b.closest(".note-box").querySelector("textarea"),v2=ta2.value.trim();
+      sset(k2,v2||null);
+      document.querySelectorAll('[data-slot="'+CSS.escape(k2)+'"]').forEach(function(s){s.innerHTML=v2?'<div class="mynote">'+esc(v2)+'</div>':''});
+      document.querySelectorAll('[data-note="'+CSS.escape(k2)+'"]').forEach(function(x){x.textContent=v2?"Edit note":"Add note"});toast("Note saved")}
+    else if(b.id==="ics")downloadICS(T);
+  });
+  if(start==="days"&&tripDay>=0){var el=document.querySelector("#v-days #d-"+today);if(el)el.scrollIntoView()}
+}
+
+/* ---------- calendar ---------- */
+function downloadICS(T){
+  function p(s){var q=/^\s*([01]?\d|2[0-3])[:.](\d{2})\s*h?$/.exec(s||"");if(q)return [+q[1],+q[2]];
+    var m=/^\s*(\d{1,2})(?::(\d{2}))?\s*([ap]m)/i.exec(s||"");if(!m)return null;var h=+m[1]%12;if(/pm/i.test(m[3]))h+=12;return [h,+(m[2]||0)]}
+  function e(s){return String(s||"").replace(/([,;\\])/g,"\\$1").replace(/\n/g,"\\n")}
+  function z(n){return(n<10?"0":"")+n}
+  var L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Advisor Assistant//Trip page//EN"],n=0;
+  T.days.forEach(function(d,di){(d.items||[]).forEach(function(it){var s=p(it.time);if(!s)return;var en=p(it.end_time)||[Math.min(s[0]+1,23),s[1]];
+    var day=d.date.replace(/-/g,""),tz=(it.type==="flight"&&di===0&&T.home_timezone)?T.home_timezone:T.timezone;
+    L.push("BEGIN:VEVENT","UID:"+T.trip_id+"-"+(++n)+"@trip-page","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z",
+      "DTSTART;TZID="+tz+":"+day+"T"+z(s[0])+z(s[1])+"00","DTEND;TZID="+tz+":"+day+"T"+z(en[0])+z(en[1])+"00",
+      "SUMMARY:"+e(it.title),"DESCRIPTION:"+e([it.provider,it.details,it.confirmation?"Confirmation "+it.confirmation:""].filter(Boolean).join(" · ")));
+    if(it.address)L.push("LOCATION:"+e(it.address));L.push("END:VEVENT")})});
+  L.push("END:VCALENDAR");
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([L.join("\r\n")],{type:"text/calendar"}));
+  a.download=(T.title||"trip").replace(/[^\w]+/g,"-")+".ics";document.body.appendChild(a);a.click();a.remove();
+}
+
+/* ---------- boot / passcode ---------- */
+function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+async function decrypt(E,pass){
+  var base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveBits"]);
+  var bits=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:b64(E.salt),iterations:E.iter,hash:"SHA-256"},base,512));
+  var mac=await crypto.subtle.importKey("raw",bits.slice(32),{name:"HMAC",hash:"SHA-256"},false,["verify"]);
+  var iv=b64(E.iv),ct=b64(E.ct),msg=new Uint8Array(iv.length+ct.length);msg.set(iv);msg.set(ct,iv.length);
+  if(!await crypto.subtle.verify("HMAC",mac,b64(E.tag),msg))throw new Error("bad passcode");
+  var k=await crypto.subtle.importKey("raw",bits.slice(0,32),{name:"AES-CBC"},false,["decrypt"]);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-CBC",iv:iv},k,ct)));
+}
+function gate(E){
+  var pk="aa-pass:"+location.pathname;
+  app.innerHTML='<form class="gate" id="g">'+LOGO+'<h1>Your <em>itinerary</em></h1>'+
+    '<p class="small">Enter the passcode from your advisor\'s email.</p><input id="pc" type="password" autocomplete="current-password" inputmode="text" aria-label="Passcode" required>'+
+    '<label class="rem"><input type="checkbox" id="rm" checked> Remember on this device</label><button class="btn" type="submit">Open</button><div class="err" id="er" role="alert"></div></form>';
+  document.getElementById("g").addEventListener("submit",async function(ev){ev.preventDefault();var v=document.getElementById("pc").value.trim();
+    try{var T=await decrypt(E,v);if(document.getElementById("rm").checked)sset(pk,v);render(T)}
+    catch(e){document.getElementById("er").textContent="That passcode didn't work. Please check your email and try again."}});
+}
+async function boot(){
+  var plain=document.getElementById("trip"),enc=document.getElementById("enc");
+  if(plain)return render(JSON.parse(plain.textContent));
+  var E=JSON.parse(enc.textContent),saved=sget("aa-pass:"+location.pathname);
+  if(saved){try{return render(await decrypt(E,saved))}catch(e){sset("aa-pass:"+location.pathname,null)}}
+  gate(E);
+}
+boot();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});
+})();
+</script>
+</body>
+</html>

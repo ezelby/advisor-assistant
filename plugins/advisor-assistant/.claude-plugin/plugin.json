@@ -1,0 +1,15 @@
+{
+  "name": "advisor-assistant",
+  "version": "0.1.5",
+  "description": "The all-inclusive AI assistant for travel advisors: it takes on the busywork so you have more time for the human work.",
+  "author": {
+    "name": "Advisor Assistant"
+  },
+  "keywords": [
+    "travel",
+    "travel advisor",
+    "travel agency",
+    "itinerary",
+    "crm"
+  ]
+}

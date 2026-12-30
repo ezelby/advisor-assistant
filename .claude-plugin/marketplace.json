@@ -1,0 +1,12 @@
+{
+  "name": "advisor-assistant",
+  "description": "Advisor Assistant for small travel agencies, with every update.",
+  "owner": {"name": "Advisor Assistant"},
+  "plugins": [
+    {
+      "name": "advisor-assistant",
+      "source": "./plugins/advisor-assistant",
+      "description": "The all-inclusive AI assistant for travel advisors: it takes on the busywork so you have more time for the human work."
+    }
+  ]
+}
